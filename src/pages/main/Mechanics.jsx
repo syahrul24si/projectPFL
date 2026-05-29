@@ -1,75 +1,51 @@
 import { Link } from "react-router-dom";
 import {
   MoreHorizontal,
-  Search,
   Filter,
   FileDown,
   UserCircle,
 } from "lucide-react";
 
+// Import Komponen Reusable Baru & Lama
+import DashboardCard from "../../components/DashboardCard";
+import SearchFilter from "../../components/SearchFilter";
+import MechanicStatusBadge from "../../components/MechanicStatusBadge";
+import IconButton from "../../components/IconButton";
+import Pagination from "../../components/Pagination";
+import SelectDropdown from "../../components/SelectDropdown";
+
 const mechanics = [
-  {
-    id: 1,
-    nama: "Andi Pratama",
-    spesialis: "Mesin",
-    pengalaman: "5 Tahun",
-    status: "Aktif",
-  },
-  {
-    id: 2,
-    nama: "Deni Saputra",
-    spesialis: "Kelistrikan",
-    pengalaman: "4 Tahun",
-    status: "Aktif",
-  },
-  {
-    id: 3,
-    nama: "Rizky Maulana",
-    spesialis: "Body Repair",
-    pengalaman: "3 Tahun",
-    status: "Cuti",
-  },
-  {
-    id: 4,
-    nama: "Fajar Nugroho",
-    spesialis: "General Service",
-    pengalaman: "6 Tahun",
-    status: "Aktif",
-  },
+  { id: 1, nama: "Andi Pratama", spesialis: "Mesin", pengalaman: "5 Tahun", status: "Aktif" },
+  { id: 2, nama: "Deni Saputra", spesialis: "Kelistrikan", pengalaman: "4 Tahun", status: "Aktif" },
+  { id: 3, nama: "Rizky Maulana", spesialis: "Body Repair", pengalaman: "3 Tahun", status: "Cuti" },
+  { id: 4, nama: "Fajar Nugroho", spesialis: "General Service", pengalaman: "6 Tahun", status: "Aktif" },
 ];
 
 export default function Mechanics() {
   return (
     <div className="space-y-6">
+      {/* PANEL CONTROL ATAS */}
       <div className="flex items-center justify-between">
-        <select className="bg-white border border-gray-100 rounded-xl px-4 py-3 text-sm text-gray-600">
-          <option>Semua Mekanik</option>
-        </select>
+        <SelectDropdown options={["Semua Mekanik"]} />
 
         <div className="flex gap-3">
-          <button className="bg-white border border-gray-100 rounded-xl px-4 py-3 text-sm text-gray-500 flex items-center gap-2">
-            <FileDown size={16} />
-            Import
-          </button>
+          <IconButton variant="white">
+            <FileDown size={16} /> Import
+          </IconButton>
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl p-5 shadow-sm">
+      {/* BOX DATA UTAMA */}
+      <DashboardCard className="p-5">
+        {/* CARI & FILTER */}
         <div className="flex justify-between mb-5">
-          <div className="flex items-center gap-3 bg-gray-50 rounded-xl px-4 py-3 w-full max-w-md">
-            <Search size={18} className="text-gray-400" />
-            <input
-              className="bg-transparent outline-none text-sm w-full"
-              placeholder="Cari nama mekanik atau spesialis..."
-            />
-          </div>
-
-          <button className="ml-4 bg-gray-50 rounded-xl px-4 py-3 text-sm text-gray-500 flex items-center gap-2">
-            <Filter size={16} />
-            Filters
-          </button>
+          <SearchFilter placeholder="Cari nama mekanik atau spesialis..." />
+          <IconButton variant="gray" className="ml-4">
+            <Filter size={16} /> Filters
+          </IconButton>
         </div>
 
+        {/* TABEL DATA */}
         <table className="w-full text-sm">
           <thead>
             <tr className="text-left text-gray-400 border-b border-gray-100">
@@ -104,10 +80,7 @@ export default function Mechanics() {
                     <div className="w-9 h-9 rounded-full bg-lime-100 flex items-center justify-center">
                       <UserCircle size={24} className="text-lime-600" />
                     </div>
-
-                    <span className="font-semibold text-gray-800">
-                      {item.nama}
-                    </span>
+                    <span className="font-semibold text-gray-800">{item.nama}</span>
                   </div>
                 </td>
 
@@ -115,15 +88,7 @@ export default function Mechanics() {
                 <td>{item.pengalaman}</td>
 
                 <td>
-                  <span
-                    className={`px-4 py-2 rounded-full text-xs font-semibold ${
-                      item.status === "Aktif"
-                        ? "bg-lime-100 text-lime-700"
-                        : "bg-yellow-100 text-yellow-700"
-                    }`}
-                  >
-                    {item.status}
-                  </span>
+                  <MechanicStatusBadge status={item.status} />
                 </td>
 
                 <td className="text-right">
@@ -139,19 +104,9 @@ export default function Mechanics() {
           </tbody>
         </table>
 
-        <div className="flex justify-between items-center mt-6 text-sm text-gray-400">
-          <p>Show result: 4</p>
-
-          <div className="flex items-center gap-3">
-            <button className="px-3 py-1 rounded-lg bg-black text-white">
-              1
-            </button>
-            <button>2</button>
-            <button>3</button>
-            <button>...</button>
-          </div>
-        </div>
-      </div>
+        {/* PAGINATION */}
+        <Pagination totalResult={mechanics.length} />
+      </DashboardCard>
     </div>
   );
-}
+} 

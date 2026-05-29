@@ -1,5 +1,9 @@
 import { Link } from "react-router-dom";
-import { EyeOff } from "lucide-react";
+
+// Import Komponen Reusable yang Baru Kita Buat
+import AuthInput from "../../components/AuthInput";
+import PasswordInput from "../../components/PasswordInput";
+import SocialLoginButton from "../../components/SocialLoginButton";
 
 export default function Login() {
   return (
@@ -9,23 +13,11 @@ export default function Login() {
       </h2>
 
       <form className="space-y-4">
-        <input
-          type="email"
-          placeholder="Email"
-          className="w-full bg-gray-50 rounded-lg px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-lime-300"
-        />
+        {/* Menggunakan Komponen AuthInput */}
+        <AuthInput type="email" placeholder="Email" />
 
-        <div className="relative">
-          <input
-            type="password"
-            placeholder="Password"
-            className="w-full bg-gray-50 rounded-lg px-4 py-3 pr-10 text-sm outline-none focus:ring-2 focus:ring-lime-300"
-          />
-          <EyeOff
-            size={18}
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400"
-          />
-        </div>
+        {/* Menggunakan Komponen PasswordInput */}
+        <PasswordInput placeholder="Password" />
 
         <div className="flex items-center justify-between text-xs">
           <label className="flex items-center gap-2 text-gray-600">
@@ -52,14 +44,10 @@ export default function Login() {
         <div className="h-px bg-gray-200 flex-1"></div>
       </div>
 
+      {/* Menggunakan Komponen SocialLoginButton */}
       <div className="grid grid-cols-2 gap-4">
-        <button className="border border-gray-200 rounded-lg py-3 text-sm font-medium flex items-center justify-center gap-2">
-          Google
-        </button>
-
-        <button className="border border-gray-200 rounded-lg py-3 text-sm font-medium flex items-center justify-center gap-2">
-          Apple
-        </button>
+        <SocialLoginButton>Google</SocialLoginButton>
+        <SocialLoginButton>Apple</SocialLoginButton>
       </div>
 
       <p className="text-center text-xs text-gray-500 mt-7">
