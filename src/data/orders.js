@@ -1,14 +1,39 @@
-const orders = [
-  { orderId: "SRV001", customerName: "Andi Saputra", status: "Menunggu", totalPrice: 150000, orderDate: "2026-04-01" },
-  { orderId: "SRV002", customerName: "Budi Santoso", status: "Selesai", totalPrice: 275000, orderDate: "2026-04-02" },
-  { orderId: "SRV003", customerName: "Citra Lestari", status: "Dibatalkan", totalPrice: 120000, orderDate: "2026-04-03" },
-  { orderId: "SRV004", customerName: "Dewi Anggraini", status: "Diproses", totalPrice: 98000, orderDate: "2026-04-04" },
-  { orderId: "SRV005", customerName: "Eko Prasetyo", status: "Selesai", totalPrice: 340000, orderDate: "2026-04-05" },
-  { orderId: "SRV006", customerName: "Farhan Akbar", status: "Menunggu", totalPrice: 210000, orderDate: "2026-04-06" },
-  { orderId: "SRV007", customerName: "Gita Permata", status: "Selesai", totalPrice: 187000, orderDate: "2026-04-07" },
-  { orderId: "SRV008", customerName: "Hendra Wijaya", status: "Dibatalkan", totalPrice: 99000, orderDate: "2026-04-08" },
-  { orderId: "SRV009", customerName: "Indah Sari", status: "Diproses", totalPrice: 450000, orderDate: "2026-04-09" },
-  { orderId: "SRV010", customerName: "Joko Susilo", status: "Selesai", totalPrice: 132000, orderDate: "2026-04-10" },
+import customers from "./customers";
+
+const services = [
+  "Ganti Oli",
+  "Service Rem",
+  "Tune Up",
+  "Spooring",
+  "Ganti Aki",
+  "Service AC",
+  "Ganti Ban",
 ];
+
+const statuses = ["Menunggu", "Diproses", "Selesai", "Dibatalkan"];
+const payments = ["Cash", "QRIS", "Transfer Bank", "E-Wallet"];
+
+const orders = Array.from({ length: 800 }, (_, index) => {
+  const number = index + 1;
+  const customer = customers[index % customers.length];
+  const price = 75000 + (index % 12) * 25000;
+
+  return {
+    id: number,
+    orderId: `ORD-${String(number).padStart(3, "0")}`,
+    customerName: customer.nama,
+    serviceType: services[index % services.length],
+    date: `2026-05-${String((index % 28) + 1).padStart(2, "0")}`,
+    paymentMethod: payments[index % payments.length],
+    promoUsed:
+      index % 4 === 0
+        ? "Voucher Member"
+        : index % 5 === 0
+        ? "Promo Service"
+        : "-",
+    totalPrice: price,
+    status: statuses[index % statuses.length],
+  };
+});
 
 export default orders;

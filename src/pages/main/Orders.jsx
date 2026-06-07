@@ -1,211 +1,140 @@
-import { useState } from "react";
-import PageHeader from "../../components/PageHeader";
-import ordersData from "../../data/orders";
+import {
+  MoreHorizontal,
+  Search,
+  Filter,
+  FileDown,
+  ClipboardList,
+} from "lucide-react";
+
+import orders from "../../data/orders";
 
 export default function Orders() {
-  const [orders, setOrders] = useState(ordersData);
-  const [showForm, setShowForm] = useState(false);
-  const [formData, setFormData] = useState({
-    orderId: "",
-    customerName: "",
-    status: "Menunggu",
-    totalPrice: "",
-    orderDate: "",
-  });
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData({
-      ...formData,
-      [name]: value,
-    });
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    setOrders([
-      ...orders,
-      {
-        ...formData,
-        totalPrice: Number(formData.totalPrice),
-      },
-    ]);
-
-    setFormData({
-      orderId: "",
-      customerName: "",
-      status: "Menunggu",
-      totalPrice: "",
-      orderDate: "",
-    });
-
-    setShowForm(false);
-  };
+  const displayedOrders = orders.slice(0, 10);
 
   return (
-    <div>
-      <PageHeader
-        title="Service Bengkel"
-        breadcrumb={["Dashboard", "Daftar Service"]}
-      >
-        <button
-          onClick={() => setShowForm(!showForm)}
-          className="rounded-xl bg-yellow-400 px-4 py-2 font-semibold text-gray-900 hover:bg-yellow-500"
-        >
-          Tambah Service
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <select className="bg-white border border-gray-100 rounded-xl px-4 py-3 text-sm text-gray-600">
+          <option>Semua Transaksi</option>
+          <option>Menunggu</option>
+          <option>Diproses</option>
+          <option>Selesai</option>
+          <option>Dibatalkan</option>
+        </select>
+
+        <button className="bg-white border border-gray-100 rounded-xl px-4 py-3 text-sm text-gray-500 flex items-center gap-2">
+          <FileDown size={16} />
+          Import
         </button>
-      </PageHeader>
+      </div>
 
-      {showForm && (
-        <div className="mb-6 rounded-xl bg-white p-6 shadow-md">
-          <form onSubmit={handleSubmit} className="grid gap-4 md:grid-cols-2">
-            <div>
-              <label className="mb-1 block font-medium">Service ID</label>
-              <input
-                type="text"
-                name="orderId"
-                value={formData.orderId}
-                onChange={handleChange}
-                className="w-full rounded-lg border p-2 focus:border-yellow-400 focus:outline-none"
-                required
-              />
-            </div>
-
-            <div>
-              <label className="mb-1 block font-medium">Nama Pelanggan</label>
-              <input
-                type="text"
-                name="customerName"
-                value={formData.customerName}
-                onChange={handleChange}
-                className="w-full rounded-lg border p-2 focus:border-yellow-400 focus:outline-none"
-                required
-              />
-            </div>
-
-            <div>
-              <label className="mb-1 block font-medium">Status Service</label>
-              <select
-                name="status"
-                value={formData.status}
-                onChange={handleChange}
-                className="w-full rounded-lg border p-2 focus:border-yellow-400 focus:outline-none"
-              >
-                <option value="Menunggu">Menunggu</option>
-                <option value="Diproses">Diproses</option>
-                <option value="Selesai">Selesai</option>
-                <option value="Dibatalkan">Dibatalkan</option>
-              </select>
-            </div>
-
-            <div>
-              <label className="mb-1 block font-medium">Biaya Service</label>
-              <input
-                type="number"
-                name="totalPrice"
-                value={formData.totalPrice}
-                onChange={handleChange}
-                className="w-full rounded-lg border p-2 focus:border-yellow-400 focus:outline-none"
-                required
-              />
-            </div>
-
-            <div>
-              <label className="mb-1 block font-medium">Tanggal Service</label>
-              <input
-                type="date"
-                name="orderDate"
-                value={formData.orderDate}
-                onChange={handleChange}
-                className="w-full rounded-lg border p-2 focus:border-yellow-400 focus:outline-none"
-                required
-              />
-            </div>
-
-            <div className="flex items-end">
-              <button
-                type="submit"
-                className="rounded-xl bg-gray-900 px-4 py-2 font-semibold text-white hover:bg-gray-800"
-              >
-                Simpan Service
-              </button>
-            </div>
-          </form>
-        </div>
-      )}
-
-      <div className="mt-6 overflow-hidden rounded-2xl bg-white shadow-md">
-        <div className="flex items-center justify-between border-b bg-gray-900 px-5 py-4">
-          <div>
-            <h2 className="text-lg font-bold text-white">
-              Daftar Service Bengkel
-            </h2>
-            <p className="text-sm text-gray-300">
-              Data service kendaraan pelanggan
-            </p>
+      <div className="bg-white rounded-2xl p-5 shadow-sm">
+        <div className="flex justify-between mb-5">
+          <div className="flex items-center gap-3 bg-gray-50 rounded-xl px-4 py-3 w-full max-w-md">
+            <Search size={18} className="text-gray-400" />
+            <input
+              className="bg-transparent outline-none text-sm w-full"
+              placeholder="Cari transaksi atau nama pelanggan..."
+            />
           </div>
 
-          <span className="rounded-full bg-yellow-400 px-4 py-1 text-sm font-bold text-gray-900">
-            {orders.length} Data
-          </span>
+          <button className="ml-4 bg-gray-50 rounded-xl px-4 py-3 text-sm text-gray-500 flex items-center gap-2">
+            <Filter size={16} />
+            Filters
+          </button>
         </div>
 
-        <div className="overflow-x-auto p-4">
-          <table className="min-w-full border-separate border-spacing-y-3">
-            <thead>
-              <tr className="text-left text-sm text-gray-500">
-                <th className="px-4 py-2">Service ID</th>
-                <th className="px-4 py-2">Nama Pelanggan</th>
-                <th className="px-4 py-2">Status Service</th>
-                <th className="px-4 py-2">Biaya Service</th>
-                <th className="px-4 py-2">Tanggal Service</th>
-              </tr>
-            </thead>
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="text-left text-gray-400 border-b border-gray-100">
+              <th className="py-4 w-10">
+                <input type="checkbox" />
+              </th>
+              <th>ID Order</th>
+              <th>Nama Customer</th>
+              <th>Jenis Service</th>
+              <th>Tanggal</th>
+              <th>Pembayaran</th>
+              <th>Promo</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th className="text-right">Aksi</th>
+            </tr>
+          </thead>
 
-            <tbody>
-              {orders.map((order) => (
-                <tr
-                  key={order.orderId}
-                  className="rounded-xl bg-gray-50 shadow-sm transition duration-300 hover:bg-yellow-50 hover:shadow-md"
-                >
-                  <td className="rounded-l-xl px-4 py-4 font-bold text-gray-900">
-                    {order.orderId}
-                  </td>
+          <tbody>
+            {displayedOrders.map((item) => (
+              <tr
+                key={item.id}
+                className="border-b border-gray-100 hover:bg-lime-50/40 transition"
+              >
+                <td className="py-5">
+                  <input type="checkbox" />
+                </td>
 
-                  <td className="px-4 py-4 text-gray-700">
-                    {order.customerName}
-                  </td>
+                <td className="font-semibold text-gray-700">
+                  {item.orderId}
+                </td>
 
-                  <td className="px-4 py-4">
-                    <span
-                      className={`rounded-full px-3 py-1 text-xs font-bold ${
-                        order.status === "Selesai" ||
-                        order.status === "Completed"
-                          ? "bg-green-100 text-green-700"
-                          : order.status === "Dibatalkan" ||
-                              order.status === "Cancelled"
-                            ? "bg-red-100 text-red-700"
-                            : order.status === "Diproses"
-                              ? "bg-blue-100 text-blue-700"
-                              : "bg-yellow-100 text-yellow-700"
-                      }`}
-                    >
-                      {order.status}
+                <td>
+                  <div className="flex items-center gap-3">
+                    <div className="w-9 h-9 rounded-full bg-lime-100 flex items-center justify-center">
+                      <ClipboardList size={22} className="text-lime-600" />
+                    </div>
+
+                    <span className="font-semibold text-gray-800">
+                      {item.customerName}
                     </span>
-                  </td>
+                  </div>
+                </td>
 
-                  <td className="px-4 py-4 font-semibold text-gray-900">
-                    Rp {Number(order.totalPrice).toLocaleString("id-ID")}
-                  </td>
+                <td>{item.serviceType}</td>
 
-                  <td className="rounded-r-xl px-4 py-4 text-gray-500">
-                    {order.orderDate}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                <td>{item.date}</td>
+
+                <td>{item.paymentMethod}</td>
+
+                <td>{item.promoUsed}</td>
+
+                <td>Rp {item.totalPrice.toLocaleString("id-ID")}</td>
+
+                <td>
+                  <span
+                    className={`px-4 py-2 rounded-full text-xs font-semibold ${
+                      item.status === "Selesai"
+                        ? "bg-lime-100 text-lime-700"
+                        : item.status === "Diproses"
+                        ? "bg-yellow-100 text-yellow-700"
+                        : item.status === "Menunggu"
+                        ? "bg-blue-100 text-blue-700"
+                        : "bg-red-100 text-red-700"
+                    }`}
+                  >
+                    {item.status}
+                  </span>
+                </td>
+
+                <td className="text-right">
+                  <button className="p-2 hover:bg-gray-100 rounded-lg inline-flex">
+                    <MoreHorizontal size={20} />
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        <div className="flex justify-between items-center mt-6 text-sm text-gray-400">
+          <p>Show result: {displayedOrders.length} dari {orders.length}</p>
+
+          <div className="flex items-center gap-3">
+            <button className="px-3 py-1 rounded-lg bg-black text-white">
+              1
+            </button>
+            <button>2</button>
+            <button>3</button>
+            <button>...</button>
+          </div>
         </div>
       </div>
     </div>

@@ -12,6 +12,7 @@ const menus = [
   { name: "Mekanik", path: "/mechanics", icon: Users },
   { name: "Sparepart", path: "/spareparts", icon: Package },
   { name: "Pelanggan", path: "/customers", icon: Users },
+  { name: "Transaksi", path: "/orders", icon: Package },
 ];
 
 export default function Sidebar() {
