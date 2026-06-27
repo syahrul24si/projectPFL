@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import {
   DollarSign,
   ShoppingCart,
@@ -7,69 +8,94 @@ import {
   Wrench,
 } from "lucide-react";
 
-import DashboardCard from "../../components/DashboardCard";
-import StatCard from "../../components/StatCard";
-import StatusBadge from "../../components/StatusBadge";
+import DashboardCard   from "../../components/DashboardCard";
+import StatCard        from "../../components/StatCard";
+import StatusBadge     from "../../components/StatusBadge";
 import DashboardButton from "../../components/DashboardButton";
-import MiniCard from "../../components/MiniCard";
+import MiniCard        from "../../components/MiniCard";
 
-import customers from "../../data/customers";
-import orders from "../../data/orders";
+import { supabase } from "../../lib/supabase";
 
-const totalRevenue = orders.reduce((sum, item) => sum + item.totalPrice, 0);
-const completedOrders = orders.filter((item) => item.status === "Selesai").length;
-const activeCustomers = customers.filter((item) => item.status === "Aktif").length;
-
-const stats = [
-  {
-    title: "Pendapatan CRM",
-    value: `Rp ${totalRevenue.toLocaleString("id-ID")}`,
-    desc: "Berdasarkan 800 transaksi",
-    icon: DollarSign,
-  },
-  {
-    title: "Total Customer",
-    value: customers.length,
-    desc: `${activeCustomers} pelanggan aktif`,
-    icon: ShoppingCart,
-  },
-  {
-    title: "Service Selesai",
-    value: completedOrders,
-    desc: "Data service pelanggan",
-    icon: ShieldCheck,
-  },
-];
-
-const latestOrders = orders.slice(0, 3).map((item, index) => ({
-  no: String(index + 1).padStart(2, "0"),
-  name: item.customerName,
-  code: `#${item.orderId}`,
-  date: item.date,
-  time: index === 0 ? "09:20" : index === 1 ? "08:45" : "08:10",
-  status:
-    item.status === "Diproses"
-      ? "Proses"
-      : item.status === "Menunggu"
-      ? "Menunggu"
-      : item.status === "Selesai"
-      ? "Selesai"
-      : "Batal",
-  total: `Rp ${item.totalPrice.toLocaleString("id-ID")}`,
-  mechanic:
-    index === 0
-      ? "Andi Pratama"
-      : index === 1
-      ? "Deni Saputra"
-      : "Rizky Maulana",
-}));
+const statusMap = {
+  completed:  "Selesai",
+  processing: "Proses",
+  pending:    "Menunggu",
+  cancelled:  "Batal",
+};
 
 export default function Dashboard() {
+  const [stats,         setStats]         = useState({ revenue: 0, customers: 0, completed: 0, totalOrders: 0 });
+  const [latestOrders,  setLatestOrders]  = useState([]);
+  const [loadingStats,  setLoadingStats]  = useState(true);
+
+  useEffect(() => {
+    async function loadDashboard() {
+      setLoadingStats(true);
+
+      // Ambil semua data paralel
+      const [txRes, custRes] = await Promise.all([
+        supabase.from("transactions").select("id, customer_name, final_price, status, created_at"),
+        supabase.from("profiles").select("id, status").eq("role", "member"),
+      ]);
+
+      const transactions = txRes.data || [];
+      const customers    = custRes.data || [];
+
+      const totalRevenue    = transactions.reduce((sum, t) => sum + Number(t.final_price), 0);
+      const completedOrders = transactions.filter((t) => t.status === "completed").length;
+
+      setStats({
+        revenue:     totalRevenue,
+        customers:   customers.length,
+        completed:   completedOrders,
+        totalOrders: transactions.length,
+      });
+
+      // 3 transaksi terbaru
+      const latest = transactions
+        .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
+        .slice(0, 3)
+        .map((t, i) => ({
+          no:     String(i + 1).padStart(2, "0"),
+          name:   t.customer_name || "—",
+          date:   new Date(t.created_at).toLocaleDateString("id-ID"),
+          status: statusMap[t.status] || t.status,
+          total:  `Rp ${Number(t.final_price).toLocaleString("id-ID")}`,
+        }));
+
+      setLatestOrders(latest);
+      setLoadingStats(false);
+    }
+
+    loadDashboard();
+  }, []);
+
+  const statsCards = [
+    {
+      title: "Pendapatan CRM",
+      value: `Rp ${stats.revenue.toLocaleString("id-ID")}`,
+      desc:  `${stats.totalOrders} total transaksi`,
+      icon:  DollarSign,
+    },
+    {
+      title: "Total Customer",
+      value: stats.customers,
+      desc:  "Pelanggan terdaftar",
+      icon:  ShoppingCart,
+    },
+    {
+      title: "Service Selesai",
+      value: stats.completed,
+      desc:  "Data service pelanggan",
+      icon:  ShieldCheck,
+    },
+  ];
+
   return (
     <div className="space-y-6">
       {/* SECTION 1: STATS ROW */}
       <div className="grid grid-cols-3 gap-6">
-        {stats.map((item) => (
+        {statsCards.map((item) => (
           <StatCard key={item.title} {...item} />
         ))}
       </div>
@@ -79,21 +105,16 @@ export default function Dashboard() {
         <DashboardCard className="col-span-2">
           <div className="flex justify-between items-start mb-6">
             <div>
-              <h3 className="text-xl font-bold text-gray-950">
-                Tren Transaksi Pelanggan
-              </h3>
-
+              <h3 className="text-xl font-bold text-gray-950">Tren Transaksi Pelanggan</h3>
               <div className="flex items-center gap-3 mt-2">
                 <h2 className="text-3xl font-bold">
-                  Rp {totalRevenue.toLocaleString("id-ID")}
+                  Rp {stats.revenue.toLocaleString("id-ID")}
                 </h2>
-
                 <span className="bg-lime-500 text-white text-xs px-3 py-1 rounded-full">
                   ↗ CRM Analitis
                 </span>
               </div>
             </div>
-
             <DashboardButton variant="outline" className="flex items-center gap-2">
               7 Hari Terakhir <Calendar size={16} />
             </DashboardButton>
@@ -108,7 +129,6 @@ export default function Dashboard() {
                     style={{ height: `${height}%` }}
                   ></div>
                 </div>
-
                 <p className="text-xs text-gray-500 mt-3">{18 + index} Mei</p>
               </div>
             ))}
@@ -147,43 +167,39 @@ export default function Dashboard() {
             <MoreVertical className="text-gray-400" />
           </div>
 
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="text-left text-gray-500 border-b">
-                <th className="py-4">No</th>
-                <th>Pelanggan</th>
-                <th>Tanggal Order</th>
-                <th>Status</th>
-                <th>Total</th>
-                <th>Mekanik</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              {latestOrders.map((order) => (
-                <tr key={order.no} className="border-b last:border-none">
-                  <td className="py-5 text-gray-500">{order.no}</td>
-
-                  <td>
-                    <p className="font-bold">{order.name}</p>
-                    <p className="text-xs text-gray-400">{order.code}</p>
-                  </td>
-
-                  <td>
-                    <p className="font-semibold">{order.date}</p>
-                    <p className="text-xs text-gray-400">{order.time}</p>
-                  </td>
-
-                  <td>
-                    <StatusBadge status={order.status} />
-                  </td>
-
-                  <td className="font-bold">{order.total}</td>
-                  <td>{order.mechanic}</td>
+          {loadingStats ? (
+            <p className="text-sm text-gray-400">Memuat data...</p>
+          ) : (
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="text-left text-gray-500 border-b">
+                  <th className="py-4">No</th>
+                  <th>Pelanggan</th>
+                  <th>Tanggal Order</th>
+                  <th>Status</th>
+                  <th>Total</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {latestOrders.map((order) => (
+                  <tr key={order.no} className="border-b last:border-none">
+                    <td className="py-5 text-gray-500">{order.no}</td>
+                    <td className="font-bold">{order.name}</td>
+                    <td className="font-semibold">{order.date}</td>
+                    <td><StatusBadge status={order.status} /></td>
+                    <td className="font-bold">{order.total}</td>
+                  </tr>
+                ))}
+                {latestOrders.length === 0 && (
+                  <tr>
+                    <td colSpan="5" className="py-6 text-center text-gray-400">
+                      Belum ada transaksi
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          )}
         </DashboardCard>
 
         <DashboardCard>
@@ -199,15 +215,14 @@ export default function Dashboard() {
                   className="w-4 rounded-t-lg bg-lime-400"
                   style={{ height: `${height}%` }}
                 ></div>
-
                 <p className="text-xs text-gray-400 mt-3">{18 + index}</p>
               </div>
             ))}
           </div>
 
           <div className="grid grid-cols-2 gap-4 mt-8">
-            <MiniCard label="Total Transaksi" value={orders.length} />
-            <MiniCard label="Pelanggan Aktif" value={activeCustomers} />
+            <MiniCard label="Total Transaksi" value={stats.totalOrders} />
+            <MiniCard label="Pelanggan"       value={stats.customers} />
           </div>
         </DashboardCard>
       </div>

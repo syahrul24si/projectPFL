@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard,
   Users,
@@ -6,16 +6,24 @@ import {
   Wrench,
   LogOut,
 } from "lucide-react";
+import { supabase } from "../lib/supabase";
 
 const menus = [
-  { name: "Dashboard", path: "/", icon: LayoutDashboard },
-  { name: "Mekanik", path: "/mechanics", icon: Users },
+  { name: "Dashboard", path: "/",           icon: LayoutDashboard },
+  { name: "Mekanik",   path: "/mechanics",  icon: Users },
   { name: "Sparepart", path: "/spareparts", icon: Package },
-  { name: "Pelanggan", path: "/customers", icon: Users },
-  { name: "Transaksi", path: "/orders", icon: Package },
+  { name: "Pelanggan", path: "/customers",  icon: Users },
+  { name: "Transaksi", path: "/orders",     icon: Package },
 ];
 
 export default function Sidebar() {
+  const navigate = useNavigate();
+
+  async function handleLogout() {
+    await supabase.auth.signOut();
+    navigate("/login");
+  }
+
   return (
     <aside className="fixed left-0 top-0 z-40 h-screen w-64 bg-white border-r border-gray-100 px-5 py-6">
       <div className="flex items-center gap-3 mb-12">
@@ -24,9 +32,7 @@ export default function Sidebar() {
         </div>
 
         <div>
-          <h1 className="text-xl font-bold text-lime-700 leading-none">
-            BENGKEL
-          </h1>
+          <h1 className="text-xl font-bold text-lime-700 leading-none">BENGKEL</h1>
           <p className="text-sm text-gray-500">Management System</p>
         </div>
       </div>
@@ -34,7 +40,6 @@ export default function Sidebar() {
       <nav className="space-y-3">
         {menus.map((item) => {
           const Icon = item.icon;
-
           return (
             <NavLink
               key={item.name}
@@ -56,7 +61,10 @@ export default function Sidebar() {
       </nav>
 
       <div className="absolute bottom-8 left-5 right-5 border-t border-gray-100 pt-5">
-        <button className="flex items-center gap-4 text-gray-500 font-semibold hover:text-red-500 transition">
+        <button
+          onClick={handleLogout}
+          className="flex items-center gap-4 text-gray-500 font-semibold hover:text-red-500 transition"
+        >
           <LogOut size={20} />
           Logout
         </button>

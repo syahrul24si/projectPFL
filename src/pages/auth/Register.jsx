@@ -7,12 +7,12 @@ export default function Register() {
   const navigate = useNavigate();
 
   const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [lastName,  setLastName]  = useState("");
+  const [email,     setEmail]     = useState("");
+  const [password,  setPassword]  = useState("");
 
-  const [loading, setLoading] = useState(false);
-  const [errorMsg, setErrorMsg] = useState("");
+  const [loading,    setLoading]    = useState(false);
+  const [errorMsg,   setErrorMsg]   = useState("");
   const [successMsg, setSuccessMsg] = useState("");
 
   const handleRegister = async (e) => {
@@ -21,30 +21,29 @@ export default function Register() {
     setSuccessMsg("");
     setLoading(true);
 
-    const name = `${firstName} ${lastName}`.trim();
-
     if (!firstName || !lastName || !email || !password) {
       setErrorMsg("Semua field wajib diisi");
       setLoading(false);
-      return; 
+      return;
     }
 
-    const { error } = await supabase.from("users").insert([
-      {
-        name: name,
-        email: email,
-        password: password,
-        role: "user",
+    const fullName = `${firstName} ${lastName}`.trim();
+
+    // Daftar via Supabase Auth — trigger database akan auto-create profil
+    const { error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: { full_name: fullName },
       },
-    ]);
+    });
 
     if (error) {
-      if (error.code === "23505") {
+      if (error.message.includes("already registered")) {
         setErrorMsg("Email sudah terdaftar");
       } else {
-        setErrorMsg("Gagal membuat akun");
+        setErrorMsg("Gagal membuat akun: " + error.message);
       }
-
       setLoading(false);
       return;
     }
@@ -52,9 +51,7 @@ export default function Register() {
     setSuccessMsg("Akun berhasil dibuat, silakan login");
     setLoading(false);
 
-    setTimeout(() => {
-      navigate("/login");
-    }, 1200);
+    setTimeout(() => navigate("/login"), 1200);
   };
 
   return (
@@ -68,7 +65,6 @@ export default function Register() {
           {errorMsg}
         </div>
       )}
-
       {successMsg && (
         <div className="mb-4 bg-green-50 text-green-600 text-sm px-4 py-3 rounded-lg">
           {successMsg}
@@ -84,7 +80,6 @@ export default function Register() {
             onChange={(e) => setFirstName(e.target.value)}
             className="w-full bg-gray-50 rounded-lg px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-lime-300"
           />
-
           <input
             type="text"
             placeholder="Last name"
@@ -145,7 +140,6 @@ export default function Register() {
         <button className="border border-gray-200 rounded-lg py-3 text-sm font-medium flex items-center justify-center gap-2">
           Google
         </button>
-
         <button className="border border-gray-200 rounded-lg py-3 text-sm font-medium flex items-center justify-center gap-2">
           Apple
         </button>
