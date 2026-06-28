@@ -33,6 +33,9 @@ const Login    = React.lazy(() => import("./pages/auth/Login"));
 const Register = React.lazy(() => import("./pages/auth/Register"));
 const Forgot   = React.lazy(() => import("./pages/auth/Forgot"));
 
+// Landing page
+const LandingPage = React.lazy(() => import("./pages/landing/LandingPage"));
+
 export default function App() {
   return (
     <Suspense fallback={<Loading />}>
@@ -41,7 +44,7 @@ export default function App() {
         {/* ─── ADMIN ROUTES (hanya role = 'admin') ─── */}
         <Route element={<ProtectedRoute requireAdmin={true} />}>
           <Route element={<MainLayout />}>
-            <Route path="/"               element={<Dashboard />} />
+            <Route path="/dashboard"      element={<Dashboard />} />
             <Route path="/orders"         element={<Orders />} />
             <Route path="/customers"      element={<Customers />} />
             <Route path="/mechanics"      element={<Mechanics />} />
@@ -69,6 +72,9 @@ export default function App() {
           <Route path="/register" element={<Register />} />
           <Route path="/forgot"   element={<Forgot />} />
         </Route>
+
+        {/* ─── LANDING PAGE ─── */}
+        <Route path="/" element={<LandingPage />} />
 
         <Route path="*" element={<NotFound />} />
 

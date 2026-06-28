@@ -2,11 +2,12 @@ import { Outlet, NavLink, useNavigate } from "react-router-dom";
 import { Wrench, LayoutDashboard, ClipboardList, ShoppingCart, LogOut } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../context/AuthContext";
+import MemberHeader from "./MemberHeader";
 
 const menus = [
-  { name: "Dashboard", path: "/member",          icon: LayoutDashboard },
-  { name: "Riwayat Pesanan", path: "/member/orders",  icon: ClipboardList },
-  { name: "Buat Pesanan",    path: "/member/checkout", icon: ShoppingCart },
+  { name: "Dashboard",       path: "/member",           icon: LayoutDashboard },
+  { name: "Riwayat Pesanan", path: "/member/orders",    icon: ClipboardList },
+  { name: "Buat Pesanan",    path: "/member/checkout",  icon: ShoppingCart },
 ];
 
 export default function MemberLayout() {
@@ -19,20 +20,20 @@ export default function MemberLayout() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-slate-100">
       {/* Sidebar */}
-      <aside className="fixed left-0 top-0 z-40 h-screen w-64 bg-white border-r border-gray-100 px-5 py-6">
+      <aside className="fixed left-0 top-0 z-40 h-screen w-64 bg-white border-r border-slate-200 px-5 py-6">
         <div className="flex items-center gap-3 mb-12">
-          <div className="w-11 h-11 rounded-2xl bg-lime-300 flex items-center justify-center">
-            <Wrench className="text-lime-700" size={28} />
+          <div className="w-11 h-11 rounded-2xl bg-blue-600 flex items-center justify-center">
+            <Wrench className="text-white" size={24} />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-lime-700 leading-none">BENGKEL</h1>
-            <p className="text-sm text-gray-500">Member Area</p>
+            <h1 className="text-xl font-bold text-blue-700 leading-none">BENGKEL</h1>
+            <p className="text-sm text-slate-500">Member Area</p>
           </div>
         </div>
 
-        <nav className="space-y-3">
+        <nav className="space-y-2">
           {menus.map((item) => {
             const Icon = item.icon;
             return (
@@ -41,36 +42,39 @@ export default function MemberLayout() {
                 to={item.path}
                 end={item.path === "/member"}
                 className={({ isActive }) =>
-                  `flex items-center gap-4 px-5 py-4 rounded-xl text-sm font-semibold transition ${
+                  `flex items-center gap-4 px-5 py-3.5 rounded-xl text-sm font-semibold transition ${
                     isActive
-                      ? "bg-lime-300 text-gray-950 shadow-sm"
-                      : "text-gray-500 hover:bg-lime-50 hover:text-lime-700"
+                      ? "bg-blue-600 text-white shadow-sm shadow-blue-200"
+                      : "text-slate-500 hover:bg-blue-50 hover:text-blue-700"
                   }`
                 }
               >
-                <Icon size={20} />
+                <Icon size={18} />
                 {item.name}
               </NavLink>
             );
           })}
         </nav>
 
-        <div className="absolute bottom-8 left-5 right-5 border-t border-gray-100 pt-5">
+        <div className="absolute bottom-8 left-5 right-5 border-t border-slate-100 pt-5">
           <div className="mb-4 px-1">
-            <p className="text-xs text-gray-400">Login sebagai</p>
-            <p className="text-sm font-semibold text-gray-700 truncate">{profile?.full_name || "Member"}</p>
+            <p className="text-xs text-slate-400">Login sebagai</p>
+            <p className="text-sm font-semibold text-slate-700 truncate">
+              {profile?.full_name || "Member"}
+            </p>
           </div>
           <button
             onClick={handleLogout}
-            className="flex items-center gap-4 text-gray-500 font-semibold hover:text-red-500 transition"
+            className="flex items-center gap-3 text-slate-500 text-sm font-semibold hover:text-red-500 transition"
           >
-            <LogOut size={20} />
+            <LogOut size={18} />
             Logout
           </button>
         </div>
       </aside>
 
       {/* Main content */}
+      <MemberHeader />
       <main className="ml-64 p-8">
         <Outlet />
       </main>

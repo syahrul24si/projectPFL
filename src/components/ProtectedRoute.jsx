@@ -5,21 +5,22 @@ import Loading from "./Loading";
 export default function ProtectedRoute({ requireAdmin = false }) {
   const { session, profile, loadingProfile } = useAuth();
 
-  // Tunggu hingga session & profile selesai dimuat
+  // Belum tahu status session → tunggu
   if (session === undefined || loadingProfile) return <Loading />;
 
-  // Belum login → ke halaman login
+  // Belum login → ke login
   if (!session) return <Navigate to="/login" replace />;
 
-  // Profile belum ada → tunggu (loading)
-  if (!profile) return <Loading />;
+  // Sudah login tapi profile masih null (RLS error / belum terbuat)
+  // Jangan stuck — anggap member biasa
+  const role = profile?.role ?? "member";
 
-  if (requireAdmin) {
-    // Route admin: kalau bukan admin, redirect ke member dashboard
-    if (profile.role !== "admin") return <Navigate to="/member" replace />;
-  } else {
-    // Route member: kalau admin coba akses /member, redirect ke admin dashboard
-    if (profile.role === "admin") return <Navigate to="/" replace />;
+  if (requireAdmin && role !== "admin") {
+    return <Navigate to="/member" replace />;
+  }
+
+  if (!requireAdmin && role === "admin") {
+    return <Navigate to="/dashboard" replace />;
   }
 
   return <Outlet />;

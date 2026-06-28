@@ -304,3 +304,53 @@ CREATE POLICY "Admin can delete transactions"
 -- SELESAI — Pastikan tidak ada error merah, lalu lanjut ke
 -- integrasi React JS.
 -- ============================================================
+
+
+-- ============================================================
+-- TABEL: mechanics
+-- Menyimpan data mekanik bengkel
+-- ============================================================
+CREATE TABLE IF NOT EXISTS public.mechanics (
+  id           uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  name         text NOT NULL,
+  phone        text,
+  specialist   text,
+  experience   text,
+  status       text NOT NULL DEFAULT 'Aktif'
+                 CHECK (status IN ('Aktif', 'Cuti', 'Nonaktif')),
+  created_at   timestamptz NOT NULL DEFAULT now()
+);
+
+ALTER TABLE public.mechanics ENABLE ROW LEVEL SECURITY;
+
+-- Semua user terautentikasi bisa baca data mekanik
+DROP POLICY IF EXISTS "Authenticated can read mechanics" ON public.mechanics;
+CREATE POLICY "Authenticated can read mechanics"
+  ON public.mechanics FOR SELECT
+  TO authenticated
+  USING (true);
+
+-- Hanya admin yang bisa insert / update / delete
+DROP POLICY IF EXISTS "Admin can insert mechanics" ON public.mechanics;
+CREATE POLICY "Admin can insert mechanics"
+  ON public.mechanics FOR INSERT
+  TO authenticated
+  WITH CHECK (
+    (SELECT role FROM public.profiles WHERE id = auth.uid()) = 'admin'
+  );
+
+DROP POLICY IF EXISTS "Admin can update mechanics" ON public.mechanics;
+CREATE POLICY "Admin can update mechanics"
+  ON public.mechanics FOR UPDATE
+  TO authenticated
+  USING (
+    (SELECT role FROM public.profiles WHERE id = auth.uid()) = 'admin'
+  );
+
+DROP POLICY IF EXISTS "Admin can delete mechanics" ON public.mechanics;
+CREATE POLICY "Admin can delete mechanics"
+  ON public.mechanics FOR DELETE
+  TO authenticated
+  USING (
+    (SELECT role FROM public.profiles WHERE id = auth.uid()) = 'admin'
+  );

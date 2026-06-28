@@ -24,18 +24,17 @@ const statusMap = {
 };
 
 export default function Dashboard() {
-  const [stats,         setStats]         = useState({ revenue: 0, customers: 0, completed: 0, totalOrders: 0 });
-  const [latestOrders,  setLatestOrders]  = useState([]);
-  const [loadingStats,  setLoadingStats]  = useState(true);
+  const [stats,        setStats]        = useState({ revenue: 0, customers: 0, completed: 0, totalOrders: 0 });
+  const [latestOrders, setLatestOrders] = useState([]);
+  const [loadingStats, setLoadingStats] = useState(true);
 
   useEffect(() => {
     async function loadDashboard() {
       setLoadingStats(true);
 
-      // Ambil semua data paralel
       const [txRes, custRes] = await Promise.all([
         supabase.from("transactions").select("id, customer_name, final_price, status, created_at"),
-        supabase.from("profiles").select("id, status").eq("role", "member"),
+        supabase.from("profiles").select("id").eq("role", "member"),
       ]);
 
       const transactions = txRes.data || [];
@@ -44,14 +43,8 @@ export default function Dashboard() {
       const totalRevenue    = transactions.reduce((sum, t) => sum + Number(t.final_price), 0);
       const completedOrders = transactions.filter((t) => t.status === "completed").length;
 
-      setStats({
-        revenue:     totalRevenue,
-        customers:   customers.length,
-        completed:   completedOrders,
-        totalOrders: transactions.length,
-      });
+      setStats({ revenue: totalRevenue, customers: customers.length, completed: completedOrders, totalOrders: transactions.length });
 
-      // 3 transaksi terbaru
       const latest = transactions
         .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
         .slice(0, 3)
@@ -71,46 +64,29 @@ export default function Dashboard() {
   }, []);
 
   const statsCards = [
-    {
-      title: "Pendapatan CRM",
-      value: `Rp ${stats.revenue.toLocaleString("id-ID")}`,
-      desc:  `${stats.totalOrders} total transaksi`,
-      icon:  DollarSign,
-    },
-    {
-      title: "Total Customer",
-      value: stats.customers,
-      desc:  "Pelanggan terdaftar",
-      icon:  ShoppingCart,
-    },
-    {
-      title: "Service Selesai",
-      value: stats.completed,
-      desc:  "Data service pelanggan",
-      icon:  ShieldCheck,
-    },
+    { title: "Pendapatan CRM",  value: `Rp ${stats.revenue.toLocaleString("id-ID")}`, desc: `${stats.totalOrders} total transaksi`, icon: DollarSign },
+    { title: "Total Customer",  value: stats.customers,  desc: "Pelanggan terdaftar",    icon: ShoppingCart },
+    { title: "Service Selesai", value: stats.completed,  desc: "Data service pelanggan", icon: ShieldCheck },
   ];
 
   return (
     <div className="space-y-6">
-      {/* SECTION 1: STATS ROW */}
+      {/* STATS */}
       <div className="grid grid-cols-3 gap-6">
-        {statsCards.map((item) => (
-          <StatCard key={item.title} {...item} />
-        ))}
+        {statsCards.map((item) => <StatCard key={item.title} {...item} />)}
       </div>
 
-      {/* SECTION 2: CHARTS ROW */}
+      {/* CHARTS */}
       <div className="grid grid-cols-3 gap-6">
         <DashboardCard className="col-span-2">
           <div className="flex justify-between items-start mb-6">
             <div>
-              <h3 className="text-xl font-bold text-gray-950">Tren Transaksi Pelanggan</h3>
+              <h3 className="text-xl font-bold text-slate-900">Tren Transaksi Pelanggan</h3>
               <div className="flex items-center gap-3 mt-2">
-                <h2 className="text-3xl font-bold">
+                <h2 className="text-3xl font-bold text-slate-900">
                   Rp {stats.revenue.toLocaleString("id-ID")}
                 </h2>
-                <span className="bg-lime-500 text-white text-xs px-3 py-1 rounded-full">
+                <span className="bg-blue-600 text-white text-xs px-3 py-1 rounded-full">
                   ↗ CRM Analitis
                 </span>
               </div>
@@ -120,16 +96,16 @@ export default function Dashboard() {
             </DashboardButton>
           </div>
 
-          <div className="h-64 flex items-end gap-5 border-b border-gray-100 pb-4">
+          <div className="h-64 flex items-end gap-5 border-b border-slate-100 pb-4">
             {[40, 58, 45, 60, 52, 35, 42].map((height, index) => (
               <div key={index} className="flex-1 flex flex-col items-center">
                 <div className="w-full h-52 flex items-end justify-center">
                   <div
-                    className="w-10 rounded-t-xl bg-lime-300"
+                    className="w-10 rounded-t-xl bg-blue-500"
                     style={{ height: `${height}%` }}
                   ></div>
                 </div>
-                <p className="text-xs text-gray-500 mt-3">{18 + index} Mei</p>
+                <p className="text-xs text-slate-400 mt-3">{18 + index} Mei</p>
               </div>
             ))}
           </div>
@@ -137,17 +113,17 @@ export default function Dashboard() {
 
         <DashboardCard>
           <div className="flex justify-between mb-8">
-            <h3 className="text-xl font-bold">Laporan CRM</h3>
+            <h3 className="text-xl font-bold text-slate-900">Laporan CRM</h3>
             <DashboardButton variant="outlineSmall">Bulan Ini</DashboardButton>
           </div>
 
-          <div className="w-48 h-48 mx-auto rounded-full border-[28px] border-lime-400 flex items-center justify-center">
+          <div className="w-48 h-48 mx-auto rounded-full border-[28px] border-blue-500 flex items-center justify-center">
             <div className="w-24 h-24 rounded-full bg-white shadow-lg flex items-center justify-center">
-              <Wrench className="text-lime-600" size={34} />
+              <Wrench className="text-blue-600" size={34} />
             </div>
           </div>
 
-          <div className="flex justify-center gap-4 mt-8 text-sm text-gray-500">
+          <div className="flex justify-center gap-4 mt-8 text-sm text-slate-500">
             <span>● Member</span>
             <span>● Service</span>
             <span>● Promo</span>
@@ -159,20 +135,20 @@ export default function Dashboard() {
         </DashboardCard>
       </div>
 
-      {/* SECTION 3: TABLES & SUMMARY ROW */}
+      {/* TABLES */}
       <div className="grid grid-cols-3 gap-6">
         <DashboardCard className="col-span-2">
           <div className="flex justify-between mb-6">
-            <h3 className="text-xl font-bold">Order Terbaru</h3>
-            <MoreVertical className="text-gray-400" />
+            <h3 className="text-xl font-bold text-slate-900">Order Terbaru</h3>
+            <MoreVertical className="text-slate-400" />
           </div>
 
           {loadingStats ? (
-            <p className="text-sm text-gray-400">Memuat data...</p>
+            <p className="text-sm text-slate-400">Memuat data...</p>
           ) : (
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-left text-gray-500 border-b">
+                <tr className="text-left text-slate-400 border-b border-slate-100">
                   <th className="py-4">No</th>
                   <th>Pelanggan</th>
                   <th>Tanggal Order</th>
@@ -182,17 +158,17 @@ export default function Dashboard() {
               </thead>
               <tbody>
                 {latestOrders.map((order) => (
-                  <tr key={order.no} className="border-b last:border-none">
-                    <td className="py-5 text-gray-500">{order.no}</td>
-                    <td className="font-bold">{order.name}</td>
-                    <td className="font-semibold">{order.date}</td>
+                  <tr key={order.no} className="border-b border-slate-100 last:border-none">
+                    <td className="py-5 text-slate-400">{order.no}</td>
+                    <td className="font-bold text-slate-800">{order.name}</td>
+                    <td className="font-semibold text-slate-700">{order.date}</td>
                     <td><StatusBadge status={order.status} /></td>
-                    <td className="font-bold">{order.total}</td>
+                    <td className="font-bold text-slate-800">{order.total}</td>
                   </tr>
                 ))}
                 {latestOrders.length === 0 && (
                   <tr>
-                    <td colSpan="5" className="py-6 text-center text-gray-400">
+                    <td colSpan="5" className="py-6 text-center text-slate-400">
                       Belum ada transaksi
                     </td>
                   </tr>
@@ -204,7 +180,7 @@ export default function Dashboard() {
 
         <DashboardCard>
           <div className="flex justify-between mb-8">
-            <h3 className="text-xl font-bold">Ringkasan CRM</h3>
+            <h3 className="text-xl font-bold text-slate-900">Ringkasan CRM</h3>
             <DashboardButton variant="outlineSmall">7 Hari</DashboardButton>
           </div>
 
@@ -212,10 +188,10 @@ export default function Dashboard() {
             {[45, 60, 35, 40, 62, 50, 44].map((height, index) => (
               <div key={index} className="flex-1 flex flex-col items-center">
                 <div
-                  className="w-4 rounded-t-lg bg-lime-400"
+                  className="w-4 rounded-t-lg bg-yellow-400"
                   style={{ height: `${height}%` }}
                 ></div>
-                <p className="text-xs text-gray-400 mt-3">{18 + index}</p>
+                <p className="text-xs text-slate-400 mt-3">{18 + index}</p>
               </div>
             ))}
           </div>

@@ -10,35 +10,33 @@ export function AuthProvider({ children }) {
 
   async function fetchProfile(userId) {
     setLoadingProfile(true);
-    // Gunakan maybeSingle() agar tidak error jika ada duplikat atau tidak ada data
+
     const { data, error } = await supabase
       .from("profiles")
       .select("*")
       .eq("id", userId)
       .maybeSingle();
 
-    if (!error && data) {
+    if (data) {
+      // Profil ditemukan
       setProfile(data);
-    } else {
-      // Jika gagal fetch (misal RLS block), coba buat profile baru
-      if (!error) {
-        // data null = belum ada profile, insert manual
-        await supabase.from("profiles").insert([{
-          id: userId,
-          full_name: "",
-          role: "member",
-          tier: "Bronze",
-          points: 0,
-        }]);
-        // Fetch ulang
-        const { data: newData } = await supabase
-          .from("profiles")
-          .select("*")
-          .eq("id", userId)
-          .maybeSingle();
-        if (newData) setProfile(newData);
-      }
+    } else if (!error && !data) {
+      // Profil belum ada → buat baru lalu fetch ulang
+      await supabase.from("profiles").insert([{
+        id:        userId,
+        full_name: "",
+        role:      "member",
+        tier:      "Bronze",
+        points:    0,
+      }]);
+      const { data: newData } = await supabase
+        .from("profiles")
+        .select("*")
+        .eq("id", userId)
+        .maybeSingle();
+      if (newData) setProfile(newData);
     }
+    // Apapun hasilnya (termasuk error RLS), loading selesai
     setLoadingProfile(false);
   }
 
