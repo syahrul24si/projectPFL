@@ -16,11 +16,13 @@ const Mechanics      = React.lazy(() => import("./pages/main/Mechanics"));
 const MechanicDetail = React.lazy(() => import("./pages/main/MechanicDetail"));
 const Spareparts     = React.lazy(() => import("./pages/main/Spareparts"));
 const SparepartDetail = React.lazy(() => import("./pages/main/SparepartDetail"));
+const Feedbacks      = React.lazy(() => import("./pages/main/Feedbacks"));
 
 // Member pages
 const MemberDashboard = React.lazy(() => import("./pages/member/MemberDashboard"));
 const MemberOrders    = React.lazy(() => import("./pages/member/MemberOrders"));
 const MemberCheckout  = React.lazy(() => import("./pages/member/MemberCheckout"));
+const MemberFeedback  = React.lazy(() => import("./pages/member/MemberFeedback"));
 
 // Error pages
 const NotFound  = React.lazy(() => import("./pages/main/NotFound"));
@@ -51,6 +53,7 @@ export default function App() {
             <Route path="/mechanics/:id"  element={<MechanicDetail />} />
             <Route path="/spareparts"     element={<Spareparts />} />
             <Route path="/spareparts/:id" element={<SparepartDetail />} />
+            <Route path="/feedbacks"      element={<Feedbacks />} />
             <Route path="/error-400"      element={<Error400 />} />
             <Route path="/error-401"      element={<Error401 />} />
             <Route path="/error-403"      element={<Error403 />} />
@@ -60,9 +63,10 @@ export default function App() {
         {/* ─── MEMBER ROUTES (semua user terautentikasi) ─── */}
         <Route element={<ProtectedRoute requireAdmin={false} />}>
           <Route element={<MemberLayout />}>
-            <Route path="/member"          element={<MemberDashboard />} />
-            <Route path="/member/orders"   element={<MemberOrders />} />
-            <Route path="/member/checkout" element={<MemberCheckout />} />
+            <Route path="/member"           element={<MemberDashboard />} />
+            <Route path="/member/orders"    element={<MemberOrders />} />
+            <Route path="/member/checkout"  element={<MemberCheckout />} />
+            <Route path="/member/feedback"  element={<MemberFeedback />} />
           </Route>
         </Route>
 

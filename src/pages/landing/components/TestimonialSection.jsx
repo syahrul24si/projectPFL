@@ -2,66 +2,72 @@ import { Star, Quote } from "lucide-react";
 
 const testimonials = [
   {
-    name:   "Hendra Wijaya",
-    role:   "Pemilik Bengkel Hendra Motor",
-    city:   "Pekanbaru, Riau",
-    avatar: "HW",
-    color:  "bg-blue-500",
-    rating: 5,
-    text:   "Sejak pakai BengkelKu, pencatatan transaksi jadi jauh lebih rapi. Dulu sering kehilangan data pelanggan karena catatan manual. Sekarang semua tersimpan otomatis dan bisa dicek kapan saja.",
+    name:    "Budi Santoso",
+    role:    "Pelanggan Setia",
+    city:    "Pekanbaru",
+    avatar:  "BS",
+    color:   "bg-blue-500",
+    rating:  5,
+    service: "Ganti Oli",
+    text:    "Sudah 3 tahun langganan di BengkelKu. Mekaniknya jujur dan tidak pernah menambah-nambahi biaya. Pelayanannya cepat dan hasilnya selalu memuaskan.",
   },
   {
-    name:   "Sari Permata",
-    role:   "Admin Bengkel Sari Jaya",
-    city:   "Dumai, Riau",
-    avatar: "SP",
-    color:  "bg-violet-500",
-    rating: 5,
-    text:   "Fitur manajemen sparepart sangat membantu. Kami bisa langsung tahu stok mana yang hampir habis tanpa harus cek fisik satu per satu. Proses kerja jadi lebih cepat dan efisien.",
+    name:    "Rina Maharani",
+    role:    "Member Gold",
+    city:    "Pekanbaru",
+    avatar:  "RM",
+    color:   "bg-violet-500",
+    rating:  5,
+    service: "Tune Up",
+    text:    "Tune up mobilku di BengkelKu hasilnya luar biasa. Tarikan jadi ringan dan mesin lebih halus. Ditambah diskon 15% karena udah tier Gold, makin hemat!",
   },
   {
-    name:   "Rizky Akbar",
-    role:   "Member BengkelKu",
-    city:   "Pekanbaru, Riau",
-    avatar: "RA",
-    color:  "bg-emerald-500",
-    rating: 5,
-    text:   "Sistem poin dan tiernya seru banget! Saya sudah masuk tier Gold dan dapat diskon 15% setiap servis. Jadi lebih semangat untuk servis rutin karena ada reward-nya.",
+    name:    "Ahmad Fauzi",
+    role:    "Pelanggan",
+    city:    "Tampan, Pekanbaru",
+    avatar:  "AF",
+    color:   "bg-emerald-500",
+    rating:  5,
+    service: "Servis Mesin",
+    text:    "Waktu mesin mobilku bunyi aneh, langsung bawa ke BengkelKu. Dalam 2 jam sudah beres. Penjelasan mekaniknya detail banget sampai aku paham masalahnya.",
   },
   {
-    name:   "Fajar Nugroho",
-    role:   "Mekanik Senior",
-    city:   "Bengkalis, Riau",
-    avatar: "FN",
-    color:  "bg-amber-500",
-    rating: 5,
-    text:   "Sebagai mekanik, saya sekarang bisa lihat jadwal servis dengan lebih teratur. Data kendaraan pelanggan sudah tersimpan semua, jadi tidak perlu tanya ulang setiap kali servis.",
+    name:    "Dewi Kurnia",
+    role:    "Member Silver",
+    city:    "Marpoyan, Pekanbaru",
+    avatar:  "DK",
+    color:   "bg-amber-500",
+    rating:  5,
+    service: "Servis Rem",
+    text:    "Rem mobil saya sudah terasa blong dan berbunyi. Langsung ditangani dengan cepat. Harganya juga sesuai estimasi awal, tidak ada biaya tambahan.",
   },
   {
-    name:   "Dewi Lestari",
-    role:   "Pemilik Bengkel Dewi Motor",
-    city:   "Kampar, Riau",
-    avatar: "DL",
-    color:  "bg-rose-500",
-    rating: 5,
-    text:   "Awalnya ragu mau beralih ke sistem digital, tapi setelah coba BengkelKu ternyata mudah sekali digunakan. Dashboard-nya simpel dan semua fitur langsung bisa dipahami tanpa pelatihan khusus.",
+    name:    "Rizky Hamdani",
+    role:    "Pelanggan",
+    city:    "Sukajadi, Pekanbaru",
+    avatar:  "RH",
+    color:   "bg-rose-500",
+    rating:  5,
+    service: "Spooring",
+    text:    "Setir mobil sudah berat dan tidak stabil di jalan. Setelah spooring di BengkelKu, langsung terasa nyaman. Proses cepat, hasil bagus, harga wajar.",
   },
   {
-    name:   "Andi Pratama",
-    role:   "Member Platinum BengkelKu",
-    city:   "Pekanbaru, Riau",
-    avatar: "AP",
-    color:  "bg-cyan-500",
-    rating: 5,
-    text:   "Sudah Platinum sekarang! Diskon 20% terasa banget penghematannya. Riwayat transaksi saya juga lengkap tersimpan, jadi kalau ada masalah pada kendaraan mudah ditelusuri.",
+    name:    "Siti Aisyah",
+    role:    "Member Bronze",
+    city:    "Sail, Pekanbaru",
+    avatar:  "SA",
+    color:   "bg-cyan-500",
+    rating:  5,
+    service: "Ganti Aki",
+    text:    "Aki motor saya tekor, langsung dibawa ke BengkelKu. Prosesnya cepat hanya 20 menit, aki baru bergaransi, dan harganya tidak kemahalan. Recommended!",
   },
 ];
 
 function StarRating({ count }) {
   return (
-    <div className="flex gap-1">
-      {Array.from({ length: count }).map((_, i) => (
-        <Star key={i} size={13} className="text-yellow-400 fill-yellow-400" />
+    <div className="flex gap-0.5">
+      {[1, 2, 3, 4, 5].map((i) => (
+        <Star key={i} size={13} className={i <= count ? "text-yellow-400 fill-yellow-400" : "text-slate-200"} />
       ))}
     </div>
   );
@@ -72,63 +78,61 @@ export default function TestimonialSection() {
     <section id="testimonial" className="py-20 bg-slate-50">
       <div className="max-w-6xl mx-auto px-6">
 
-        {/* Header */}
         <div className="text-center mb-14">
           <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-700 text-xs font-bold px-4 py-2 rounded-full mb-4">
-            Testimoni Pengguna
+            Kata Pelanggan Kami
           </div>
           <h2 className="text-4xl font-black text-slate-900 mb-4">
-            Apa Kata Mereka yang Sudah<br />
-            <span className="text-blue-600">Menggunakan BengkelKu?</span>
+            Cerita Nyata dari<br />
+            <span className="text-blue-600">Pelanggan BengkelKu</span>
           </h2>
           <p className="text-slate-500 max-w-lg mx-auto text-sm">
-            Ribuan pemilik bengkel dan pelanggan telah merasakan manfaat nyata
-            dari sistem manajemen digital BengkelKu.
+            Kepuasan pelanggan adalah kebanggaan kami. Berikut pengalaman nyata
+            mereka setelah servis kendaraan di BengkelKu.
           </p>
         </div>
 
-        {/* Grid testimoni */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {testimonials.map((t) => (
             <div key={t.name}
               className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-md hover:-translate-y-1 transition-all flex flex-col">
-
-              {/* Quote icon */}
               <div className="w-8 h-8 bg-blue-50 rounded-lg flex items-center justify-center mb-4">
                 <Quote size={16} className="text-blue-400" />
               </div>
 
-              {/* Rating */}
               <StarRating count={t.rating} />
 
-              {/* Teks */}
-              <p className="text-slate-600 text-sm leading-relaxed mt-3 mb-5 flex-1">
+              <p className="text-slate-600 text-sm leading-relaxed mt-3 mb-4 flex-1">
                 &ldquo;{t.text}&rdquo;
               </p>
 
-              {/* Profil */}
+              {t.service && (
+                <span className="inline-flex self-start text-xs bg-blue-50 text-blue-700 font-semibold px-2.5 py-1 rounded-full mb-4">
+                  {t.service}
+                </span>
+              )}
+
               <div className="flex items-center gap-3 pt-4 border-t border-slate-100">
                 <div className={`w-10 h-10 ${t.color} rounded-full flex items-center justify-center flex-shrink-0`}>
                   <span className="text-white text-xs font-black">{t.avatar}</span>
                 </div>
                 <div>
                   <p className="text-sm font-bold text-slate-900">{t.name}</p>
-                  <p className="text-xs text-slate-400">{t.role}</p>
-                  <p className="text-xs text-slate-400">{t.city}</p>
+                  <p className="text-xs text-slate-400">{t.role} · {t.city}</p>
                 </div>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Social proof bar */}
+        {/* Proof bar */}
         <div className="mt-12 bg-white rounded-2xl border border-slate-100 shadow-sm px-8 py-6">
           <div className="flex flex-wrap items-center justify-center gap-10">
             {[
-              { value: "2.400+", label: "Pengguna Aktif" },
-              { value: "4.9/5",  label: "Rating Rata-rata" },
-              { value: "98%",    label: "Tingkat Kepuasan" },
-              { value: "12K+",   label: "Transaksi Tercatat" },
+              { value: "2.400+", label: "Pelanggan Puas" },
+              { value: "4.9/5",  label: "Rating Google" },
+              { value: "98%",    label: "Rekomendasikan ke Teman" },
+              { value: "10+",    label: "Tahun Melayani" },
             ].map(({ value, label }) => (
               <div key={label} className="text-center">
                 <p className="text-2xl font-black text-blue-600">{value}</p>

@@ -3,36 +3,36 @@ import { ChevronDown } from "lucide-react";
 
 const faqs = [
   {
-    q: "Apakah BengkelKu gratis untuk digunakan?",
-    a: "Ya, BengkelKu gratis untuk digunakan. Kamu bisa mendaftar dan langsung menggunakan semua fitur tanpa biaya apapun. Tidak ada kartu kredit yang dibutuhkan untuk memulai.",
+    q: "Layanan apa saja yang tersedia di BengkelKu?",
+    a: "BengkelKu menyediakan berbagai layanan servis kendaraan, antara lain: Ganti Oli, Servis Mesin, Tune Up, Spooring, Ganti Aki, dan Servis Rem. Kami melayani kendaraan roda dua dan roda empat.",
   },
   {
-    q: "Apakah data bengkel saya aman tersimpan di BengkelKu?",
-    a: "Sangat aman. BengkelKu menggunakan Supabase sebagai backend dengan enkripsi data dan autentikasi yang kuat. Seluruh data tersimpan di cloud dan hanya bisa diakses oleh akun yang berwenang.",
+    q: "Berapa lama waktu pengerjaan servis?",
+    a: "Waktu pengerjaan bervariasi tergantung jenis servis. Ganti Oli sekitar 30 menit, Tune Up 1–2 jam, Servis Mesin 2–3 jam, Spooring 45 menit, Ganti Aki 20 menit, dan Servis Rem sekitar 1 jam. Estimasi waktu diberikan sebelum pengerjaan dimulai.",
   },
   {
-    q: "Bagaimana cara sistem poin dan tier bekerja?",
-    a: "Setiap transaksi yang selesai memberikan 1 poin untuk setiap kelipatan Rp 10.000 dari total pembayaran. Poin yang terkumpul menentukan tier: Bronze (0–500 poin, diskon 5%), Silver (501–1.500, diskon 10%), Gold (1.501–3.000, diskon 15%), dan Platinum (>3.000, diskon 20%). Poin dan tier diperbarui otomatis.",
+    q: "Apakah ada garansi setelah servis?",
+    a: "Ya. Semua hasil pengerjaan dijamin selama 30 hari. Jika terjadi masalah yang berhubungan dengan pekerjaan kami dalam periode tersebut, kamu bisa kembali dan kami tangani tanpa biaya tambahan.",
   },
   {
-    q: "Apakah BengkelKu bisa diakses dari smartphone?",
-    a: "Tentu. BengkelKu menggunakan desain responsif yang dapat diakses nyaman dari browser di smartphone, tablet, maupun desktop tanpa perlu mengunduh aplikasi apapun.",
+    q: "Apakah bisa booking terlebih dahulu?",
+    a: "Tentu bisa. Kamu bisa menghubungi kami via telepon di nomor +62 812-3456-7890 untuk melakukan booking. Dengan booking, kendaraanmu akan langsung ditangani sesuai jadwal tanpa perlu menunggu lama.",
   },
   {
-    q: "Berapa banyak data yang bisa disimpan di BengkelKu?",
-    a: "BengkelKu tidak membatasi jumlah data yang bisa kamu simpan. Kamu bisa menambahkan pelanggan, mekanik, sparepart, dan transaksi sebanyak yang dibutuhkan oleh operasional bengkel kamu.",
+    q: "Sparepart apa yang digunakan di BengkelKu?",
+    a: "Kami menggunakan sparepart OEM (Original Equipment Manufacturer) dan aftermarket berkualitas dari merek-merek terpercaya. Semua sparepart yang digunakan akan diinformasikan sebelum pemasangan.",
   },
   {
-    q: "Apakah ada perbedaan antara akun Admin dan Member?",
-    a: "Ya. Akun Admin memiliki akses penuh ke seluruh fitur manajemen: kelola pelanggan, mekanik, sparepart, transaksi, dan dashboard analitik. Akun Member hanya bisa melihat riwayat pesanan sendiri, membuat pesanan sparepart, dan memantau poin serta tier loyalty mereka.",
+    q: "Bagaimana cara bergabung menjadi member?",
+    a: "Daftar akun member gratis melalui tombol 'Daftar Member' di halaman ini. Setelah terdaftar, kamu langsung mendapat tier Bronze dan bisa mulai mengumpulkan poin setiap kali servis di BengkelKu.",
   },
   {
-    q: "Bagaimana cara mengubah role akun menjadi Admin?",
-    a: "Setelah registrasi, semua akun otomatis mendapat role Member. Untuk mengubah menjadi Admin, buka Supabase Dashboard → Table Editor → tabel profiles → ubah kolom role menjadi 'admin' untuk akun yang diinginkan.",
+    q: "Apa keuntungan menjadi member BengkelKu?",
+    a: "Sebagai member, kamu akan mendapat poin setiap kali servis. Poin menentukan tier — Bronze (diskon 5%), Silver (diskon 10%), Gold (diskon 15%), Platinum (diskon 20%). Diskon otomatis diterapkan tanpa perlu kode promo.",
   },
   {
-    q: "Apakah BengkelKu bisa digunakan untuk bengkel dengan banyak mekanik?",
-    a: "Tentu. BengkelKu mendukung pengelolaan data mekanik tanpa batas dengan spesialis dan status kehadiran yang bisa dikelola secara individual. Cocok untuk bengkel kecil hingga bengkel dengan puluhan mekanik.",
+    q: "Di mana lokasi BengkelKu?",
+    a: "BengkelKu berlokasi di Jl. Soekarno-Hatta No. 45, Pekanbaru, Riau. Jam operasional kami Senin–Jumat pukul 08.00–17.00 WIB dan Sabtu pukul 08.00–15.00 WIB. Hari Minggu kami tutup.",
   },
 ];
 
@@ -47,7 +47,6 @@ export default function FAQSection() {
     <section id="faq" className="py-20 bg-slate-50">
       <div className="max-w-3xl mx-auto px-6">
 
-        {/* Header */}
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-700 text-xs font-bold px-4 py-2 rounded-full mb-4">
             FAQ
@@ -57,12 +56,11 @@ export default function FAQSection() {
             <span className="text-blue-600">Ditanyakan</span>
           </h2>
           <p className="text-slate-500 text-sm">
-            Belum menemukan jawaban yang kamu cari? Hubungi kami melalui email
-            di bengkelku@gmail.com
+            Masih ada pertanyaan? Hubungi kami langsung via telepon atau
+            email ke bengkelku@gmail.com
           </p>
         </div>
 
-        {/* Accordion */}
         <div className="space-y-3">
           {faqs.map((faq, i) => (
             <div key={i}
@@ -81,8 +79,7 @@ export default function FAQSection() {
                 }`}>
                   {faq.q}
                 </span>
-                <ChevronDown
-                  size={18}
+                <ChevronDown size={18}
                   className={`flex-shrink-0 transition-transform text-slate-400 ${
                     openIndex === i ? "rotate-180 text-blue-500" : ""
                   }`}

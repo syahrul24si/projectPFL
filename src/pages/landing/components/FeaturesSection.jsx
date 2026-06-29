@@ -1,75 +1,75 @@
+import { Star, ClipboardList, Package, Wrench, CheckCircle, ChevronRight } from "lucide-react";
 import { useState } from "react";
-import { Users, ClipboardList, Wrench, Package, Star, ChevronRight } from "lucide-react";
 
 const features = [
   {
-    icon: Users,
-    color:    "bg-blue-100 text-blue-600",
-    iconBig:  "bg-blue-600",
-    title:    "Customer Management",
-    tagline:  "Kelola data pelanggan dengan mudah",
-    desc:     "Pantau seluruh data pelanggan dalam satu tempat. Lihat riwayat servis, tier membership, dan informasi kontak secara lengkap.",
-    points:   [
-      "Data pelanggan terpusat & mudah dicari",
-      "Filter pelanggan berdasarkan tier loyalty",
-      "Riwayat transaksi lengkap per pelanggan",
-      "Edit & kelola data pelanggan langsung dari tabel",
+    icon:    Wrench,
+    color:   "bg-blue-100 text-blue-600",
+    iconBig: "bg-blue-600",
+    title:   "Mekanik Berpengalaman",
+    tagline: "Ditangani tenaga ahli bersertifikat",
+    desc:    "Semua mekanik kami telah berpengalaman minimal 5 tahun dan sudah melewati pelatihan kompetensi. Kendaraanmu ditangani dengan serius.",
+    points: [
+      "Spesialis mesin, kelistrikan, body repair",
+      "Diagnosa akurat sebelum pengerjaan",
+      "Penjelasan kondisi kendaraan yang jelas",
+      "Pengerjaan teliti dan penuh tanggung jawab",
     ],
   },
   {
-    icon: ClipboardList,
-    color:    "bg-violet-100 text-violet-600",
-    iconBig:  "bg-violet-600",
-    title:    "Transaction Management",
-    tagline:  "Pantau setiap transaksi secara real-time",
-    desc:     "Catat, kelola, dan pantau seluruh transaksi servis. Ubah status pengerjaan dan diskon otomatis terhitung sesuai tier member.",
-    points:   [
-      "Status transaksi: Menunggu, Diproses, Selesai",
-      "Diskon otomatis berdasarkan tier pelanggan",
-      "Riwayat lengkap semua transaksi",
-      "Filter transaksi berdasarkan status & nama",
+    icon:    Package,
+    color:   "bg-amber-100 text-amber-600",
+    iconBig: "bg-amber-500",
+    title:   "Sparepart Berkualitas",
+    tagline: "OEM & aftermarket terpercaya",
+    desc:    "Kami hanya menggunakan sparepart dari merek-merek terpercaya yang sudah teruji kualitas dan ketahanannya di berbagai kondisi jalan.",
+    points: [
+      "Sparepart OEM dan aftermarket terpilih",
+      "Harga komponen diinformasikan di awal",
+      "Tidak ada penggantian komponen sepihak",
+      "Garansi komponen ikut garansi pengerjaan",
     ],
   },
   {
-    icon: Wrench,
-    color:    "bg-emerald-100 text-emerald-600",
-    iconBig:  "bg-emerald-600",
-    title:    "Mechanic Management",
-    tagline:  "Tim mekanik lebih terorganisir",
-    desc:     "Kelola data mekanik, spesialis keahlian, dan status kehadiran agar operasional bengkel tetap berjalan optimal setiap hari.",
-    points:   [
-      "Data lengkap mekanik beserta spesialis",
-      "Status: Aktif, Cuti, Nonaktif",
-      "Filter mekanik berdasarkan status",
-      "Tambah & edit mekanik langsung di dashboard",
+    icon:    ClipboardList,
+    color:   "bg-emerald-100 text-emerald-600",
+    iconBig: "bg-emerald-600",
+    title:   "Harga Transparan",
+    tagline: "Estimasi biaya sebelum servis dimulai",
+    desc:    "Sebelum pengerjaan dimulai, kami selalu memberikan estimasi biaya secara rinci. Tidak ada biaya tambahan yang tidak disepakati.",
+    points: [
+      "Estimasi biaya diberikan di awal",
+      "Rincian biaya jasa dan sparepart terpisah",
+      "Persetujuan pelanggan sebelum dikerjakan",
+      "Tidak ada biaya tersembunyi",
     ],
   },
   {
-    icon: Package,
-    color:    "bg-amber-100 text-amber-600",
-    iconBig:  "bg-amber-500",
-    title:    "Sparepart Management",
-    tagline:  "Stok sparepart selalu terpantau",
-    desc:     "Monitor ketersediaan sparepart secara real-time. Status stok otomatis berubah saat pelanggan melakukan pemesanan.",
-    points:   [
-      "Status stok: Ready, Low Stock, Habis",
-      "Tambah & perbarui stok dengan mudah",
-      "Member bisa pesan langsung dari aplikasi",
-      "Stok berkurang otomatis saat ada pesanan",
+    icon:    CheckCircle,
+    color:   "bg-violet-100 text-violet-600",
+    iconBig: "bg-violet-600",
+    title:   "Garansi Pengerjaan",
+    tagline: "Jaminan kualitas 30 hari",
+    desc:    "Setiap pekerjaan servis di BengkelKu dijamin selama 30 hari. Jika ada masalah terkait pengerjaan, kami tangani tanpa biaya tambahan.",
+    points: [
+      "Garansi pengerjaan 30 hari",
+      "Pengecekan ulang sebelum diserahkan",
+      "Komplain ditangani dengan cepat",
+      "Kepuasan pelanggan prioritas utama",
     ],
   },
   {
-    icon: Star,
-    color:    "bg-yellow-100 text-yellow-600",
-    iconBig:  "bg-yellow-500",
-    title:    "Loyalty System",
-    tagline:  "Pelanggan setia semakin diuntungkan",
-    desc:     "Tingkatkan retensi pelanggan dengan sistem poin dan tier otomatis. Setiap transaksi memberikan poin yang meningkatkan tier dan diskon.",
-    points:   [
+    icon:    Star,
+    color:   "bg-yellow-100 text-yellow-600",
+    iconBig: "bg-yellow-500",
+    title:   "Program Loyalty Member",
+    tagline: "Servis lebih hemat setiap kunjungan",
+    desc:    "Daftar member gratis dan kumpulkan poin setiap servis. Semakin banyak servis, tier naik dan diskon makin besar hingga 20%.",
+    points: [
+      "Daftar gratis, langsung aktif",
+      "Poin otomatis setiap transaksi selesai",
       "4 tier: Bronze, Silver, Gold, Platinum",
-      "Diskon 5% hingga 20% per tier",
-      "1 poin setiap kelipatan Rp 10.000",
-      "Tier & poin diperbarui otomatis",
+      "Diskon 5%–20% per kunjungan",
     ],
   },
 ];
@@ -82,31 +82,27 @@ export default function FeaturesSection() {
     <section id="features" className="py-20 bg-slate-50">
       <div className="max-w-6xl mx-auto px-6">
 
-        {/* Header */}
         <div className="text-center mb-14">
           <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-700 text-xs font-bold px-4 py-2 rounded-full mb-4">
-            Fitur Utama
+            Mengapa BengkelKu
           </div>
           <h2 className="text-4xl font-black text-slate-900 mb-4">
-            Semua yang Kamu Butuhkan<br />
-            <span className="text-blue-600">dalam Satu Platform</span>
+            Yang Membuat BengkelKu<br />
+            <span className="text-blue-600">Berbeda dari Bengkel Lain</span>
           </h2>
           <p className="text-slate-500 max-w-lg mx-auto text-sm">
-            Lima fitur utama yang dirancang khusus untuk membantu operasional
-            bengkel menjadi lebih efisien dan terstruktur.
+            Lima pilar utama yang menjadi komitmen kami dalam memberikan
+            pengalaman servis terbaik untuk kamu.
           </p>
         </div>
 
         {/* Desktop: split panel */}
         <div className="hidden lg:grid grid-cols-5 gap-6 mb-10">
-          {/* Tab list */}
           <div className="col-span-2 space-y-2">
             {features.map((f, i) => {
               const Icon = f.icon;
               return (
-                <button
-                  key={f.title}
-                  onClick={() => setActive(i)}
+                <button key={f.title} onClick={() => setActive(i)}
                   className={`w-full flex items-center gap-4 px-5 py-4 rounded-2xl text-left transition ${
                     active === i
                       ? "bg-blue-600 text-white shadow-lg shadow-blue-200"
@@ -132,16 +128,13 @@ export default function FeaturesSection() {
             })}
           </div>
 
-          {/* Detail panel */}
           <div className="col-span-3 bg-white rounded-3xl p-8 border border-slate-100 shadow-sm">
             <div className={`w-14 h-14 ${current.iconBig} rounded-2xl flex items-center justify-center mb-5 shadow-lg`}>
               <current.icon size={26} className="text-white" />
             </div>
-
             <h3 className="text-2xl font-black text-slate-900 mb-1">{current.title}</h3>
             <p className="text-blue-600 font-semibold text-sm mb-4">{current.tagline}</p>
             <p className="text-slate-500 text-sm leading-relaxed mb-6">{current.desc}</p>
-
             <ul className="space-y-3">
               {current.points.map((p) => (
                 <li key={p} className="flex items-start gap-3">
@@ -155,7 +148,7 @@ export default function FeaturesSection() {
           </div>
         </div>
 
-        {/* Mobile: card grid biasa */}
+        {/* Mobile: card grid */}
         <div className="lg:hidden grid sm:grid-cols-2 gap-5">
           {features.map((f) => {
             const Icon = f.icon;

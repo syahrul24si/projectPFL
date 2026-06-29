@@ -5,6 +5,7 @@ import {
   Package,
   Wrench,
   LogOut,
+  MessageSquare,
 } from "lucide-react";
 import { supabase } from "../lib/supabase";
 
@@ -14,6 +15,7 @@ const menus = [
   { name: "Sparepart", path: "/spareparts", icon: Package },
   { name: "Pelanggan", path: "/customers",  icon: Users },
   { name: "Transaksi", path: "/orders",     icon: Package },
+  { name: "Feedback",  path: "/feedbacks",  icon: MessageSquare },
 ];
 
 export default function Sidebar() {

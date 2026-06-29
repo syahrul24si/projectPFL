@@ -1,32 +1,29 @@
 import { Link } from "react-router-dom";
-import { Wrench, Mail, Phone, MapPin, ArrowRight } from "lucide-react";
+import { Wrench, Mail, Phone, MapPin, Clock, ArrowRight } from "lucide-react";
 
 const navLinks = [
-  { label: "Beranda",    href: "#hero" },
-  { label: "Tentang",    href: "#about" },
-  { label: "Statistik",  href: "#statistics" },
-  { label: "Fitur",      href: "#features" },
-  { label: "Manfaat",    href: "#benefits" },
-  { label: "Testimoni",  href: "#testimonial" },
-  { label: "Alur",       href: "#workflow" },
-  { label: "FAQ",        href: "#faq" },
+  { label: "Beranda",  href: "#hero" },
+  { label: "Layanan",  href: "#services" },
+  { label: "Tentang",  href: "#about" },
+  { label: "Manfaat",  href: "#benefits" },
+  { label: "Ulasan",   href: "#feedback" },
 ];
 
-const appLinks = [
-  { label: "Masuk sebagai Admin",  to: "/login" },
-  { label: "Daftar Member Baru",   to: "/register" },
-  { label: "Lupa Password",        to: "/forgot" },
-  { label: "Dashboard Admin",      to: "/dashboard" },
-  { label: "Dashboard Member",     to: "/member" },
+const services = [
+  "Ganti Oli",
+  "Servis Mesin",
+  "Tune Up",
+  "Spooring",
+  "Ganti Aki",
+  "Servis Rem",
 ];
 
-const features = [
-  "Customer Management",
-  "Transaction Management",
-  "Mechanic Management",
-  "Sparepart Management",
-  "Loyalty System (Poin & Tier)",
-  "Dashboard Analitik",
+const memberLinks = [
+  { label: "Daftar Member",      to: "/register" },
+  { label: "Login Member",       to: "/login" },
+  { label: "Dashboard Member",   to: "/member" },
+  { label: "Riwayat Pesanan",    to: "/member/orders" },
+  { label: "Beri Feedback",      to: "/member/feedback" },
 ];
 
 export default function Footer() {
@@ -38,16 +35,16 @@ export default function Footer() {
   return (
     <footer className="bg-slate-900 text-slate-400">
 
-      {/* CTA mini di atas footer */}
+      {/* Banner atas footer */}
       <div className="bg-blue-600 py-8">
         <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
-            <p className="text-white font-black text-lg">Siap memulai? Daftar gratis sekarang.</p>
-            <p className="text-blue-200 text-sm">Tidak perlu kartu kredit. Langsung bisa digunakan.</p>
+            <p className="text-white font-black text-lg">Servis kendaraanmu sekarang di BengkelKu.</p>
+            <p className="text-blue-200 text-sm">Daftar member gratis & dapat diskon servis hingga 20%.</p>
           </div>
           <Link to="/register"
             className="flex-shrink-0 inline-flex items-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-black px-6 py-3 rounded-xl transition text-sm shadow-lg">
-            Daftar Gratis <ArrowRight size={15} />
+            Daftar Member <ArrowRight size={15} />
           </Link>
         </div>
       </div>
@@ -56,7 +53,7 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto px-6 pt-14 pb-8">
         <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-10 mb-10">
 
-          {/* Brand — span 2 kolom */}
+          {/* Brand */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-2.5 mb-4">
               <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center">
@@ -67,23 +64,29 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-sm leading-relaxed text-slate-400 mb-5 max-w-xs">
-              Platform manajemen bengkel digital yang membantu pemilik bengkel
-              mengelola operasional bisnis secara lebih efisien dan terstruktur.
+              Bengkel kendaraan terpercaya di Pekanbaru sejak 2014.
+              Mekanik berpengalaman, harga transparan, garansi pengerjaan.
             </p>
 
-            {/* Kontak */}
             <ul className="space-y-2.5">
-              <li className="flex items-center gap-2.5 text-sm">
-                <Mail size={14} className="text-blue-400 flex-shrink-0" />
-                bengkelku@gmail.com
+              <li className="flex items-start gap-2.5 text-sm">
+                <MapPin size={14} className="text-blue-400 flex-shrink-0 mt-0.5" />
+                Jl. Soekarno-Hatta No. 45, Pekanbaru, Riau
               </li>
               <li className="flex items-center gap-2.5 text-sm">
                 <Phone size={14} className="text-blue-400 flex-shrink-0" />
                 +62 812-3456-7890
               </li>
+              <li className="flex items-center gap-2.5 text-sm">
+                <Mail size={14} className="text-blue-400 flex-shrink-0" />
+                bengkelku@gmail.com
+              </li>
               <li className="flex items-start gap-2.5 text-sm">
-                <MapPin size={14} className="text-blue-400 flex-shrink-0 mt-0.5" />
-                Pekanbaru, Riau, Indonesia
+                <Clock size={14} className="text-blue-400 flex-shrink-0 mt-0.5" />
+                <span>
+                  Sen–Jum: 08.00–17.00 WIB<br />
+                  Sabtu: 08.00–15.00 WIB
+                </span>
               </li>
             </ul>
           </div>
@@ -94,10 +97,7 @@ export default function Footer() {
             <ul className="space-y-2">
               {navLinks.map((l) => (
                 <li key={l.label}>
-                  <button
-                    onClick={() => scrollTo(l.href)}
-                    className="text-sm hover:text-white transition"
-                  >
+                  <button onClick={() => scrollTo(l.href)} className="text-sm hover:text-white transition">
                     {l.label}
                   </button>
                 </li>
@@ -105,60 +105,40 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Fitur */}
+          {/* Layanan */}
           <div>
-            <h4 className="text-white font-bold text-sm mb-4">Fitur Aplikasi</h4>
+            <h4 className="text-white font-bold text-sm mb-4">Layanan Servis</h4>
             <ul className="space-y-2">
-              {features.map((f) => (
-                <li key={f} className="flex items-center gap-2 text-sm">
+              {services.map((s) => (
+                <li key={s} className="flex items-center gap-2 text-sm">
                   <span className="w-1.5 h-1.5 bg-blue-500 rounded-full flex-shrink-0" />
-                  {f}
+                  {s}
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Akun */}
+          {/* Member */}
           <div>
-            <h4 className="text-white font-bold text-sm mb-4">Akses Aplikasi</h4>
+            <h4 className="text-white font-bold text-sm mb-4">Area Member</h4>
             <ul className="space-y-2">
-              {appLinks.map((l) => (
+              {memberLinks.map((l) => (
                 <li key={l.label}>
-                  <Link to={l.to} className="text-sm hover:text-white transition">
-                    {l.label}
-                  </Link>
+                  <Link to={l.to} className="text-sm hover:text-white transition">{l.label}</Link>
                 </li>
               ))}
             </ul>
-
-            {/* Tech stack badge */}
-            <div className="mt-6">
-              <p className="text-xs text-slate-500 mb-2">Dibangun dengan</p>
-              <div className="flex flex-wrap gap-2">
-                {["React JS", "Tailwind CSS", "Supabase"].map((tech) => (
-                  <span key={tech}
-                    className="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded-lg border border-slate-700">
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
           </div>
 
         </div>
 
-        {/* Bottom bar */}
         <div className="border-t border-slate-800 pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
           <p className="text-xs text-slate-500">
-            © {new Date().getFullYear()} BengkelKu — Dibuat untuk tugas kuliah Framework Mobile/Web, Semester 4.
+            © {new Date().getFullYear()} BengkelKu, Pekanbaru — Dibuat untuk tugas kuliah Framework Mobile/Web, Semester 4.
           </p>
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-              <span className="text-xs text-slate-500">Sistem berjalan normal</span>
-            </div>
-            <span className="text-slate-700">·</span>
-            <span className="text-xs text-slate-500">v3.0.0</span>
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
+            <span className="text-xs text-slate-500">Bengkel buka hari ini</span>
           </div>
         </div>
       </div>

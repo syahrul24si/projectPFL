@@ -3,13 +3,10 @@ import { Link } from "react-router-dom";
 import { Wrench, Menu, X } from "lucide-react";
 
 const navLinks = [
-  { label: "Beranda",   href: "#hero" },
-  { label: "Tentang",   href: "#about" },
-  { label: "Fitur",     href: "#features" },
-  { label: "Manfaat",   href: "#benefits" },
-  { label: "Alur",      href: "#workflow" },
-  { label: "Testimoni", href: "#testimonial" },
-  { label: "FAQ",       href: "#faq" },
+  { label: "Beranda",  href: "#hero" },
+  { label: "Layanan",  href: "#services" },
+  { label: "Fitur",    href: "#features" },
+  { label: "Ulasan",   href: "#feedback" },
 ];
 
 export default function Navbar() {

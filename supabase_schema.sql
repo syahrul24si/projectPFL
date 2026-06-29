@@ -354,3 +354,49 @@ CREATE POLICY "Admin can delete mechanics"
   USING (
     (SELECT role FROM public.profiles WHERE id = auth.uid()) = 'admin'
   );
+
+
+-- ============================================================
+-- TABEL: services
+-- Layanan servis yang ditawarkan bengkel
+-- ============================================================
+CREATE TABLE IF NOT EXISTS public.services (
+  id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  name        text NOT NULL,
+  description text,
+  price       numeric NOT NULL DEFAULT 0,
+  duration    text,
+  category    text DEFAULT 'Umum',
+  is_active   boolean DEFAULT true,
+  created_at  timestamptz NOT NULL DEFAULT now()
+);
+
+ALTER TABLE public.services DISABLE ROW LEVEL SECURITY;
+
+-- Seed data layanan awal
+INSERT INTO public.services (name, description, price, duration, category) VALUES
+  ('Ganti Oli',    'Penggantian oli mesin dengan pelumas berkualitas tinggi. Termasuk filter oli.',                     85000,  '30 menit',  'Perawatan Rutin'),
+  ('Servis Mesin', 'Pengecekan dan perbaikan menyeluruh pada komponen mesin kendaraan.',                               350000, '2-3 jam',   'Servis Besar'),
+  ('Tune Up',      'Perawatan menyeluruh meliputi busi, filter udara, karburator, dan penyetelan mesin.',              175000, '1-2 jam',   'Perawatan Rutin'),
+  ('Spooring',     'Penyetelan sudut roda agar kendaraan berjalan lurus dan ban tidak cepat aus.',                     120000, '45 menit',  'Ban & Roda'),
+  ('Ganti Aki',    'Penggantian baterai kendaraan dengan aki berkualitas bergaransi resmi.',                           450000, '20 menit',  'Kelistrikan'),
+  ('Servis Rem',   'Pengecekan dan penggantian kampas rem, minyak rem, serta penyetelan sistem pengereman.',           150000, '1 jam',     'Keselamatan')
+ON CONFLICT DO NOTHING;
+
+
+-- ============================================================
+-- TABEL: feedbacks
+-- Ulasan dan penilaian dari pelanggan
+-- ============================================================
+CREATE TABLE IF NOT EXISTS public.feedbacks (
+  id           uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  member_id    uuid REFERENCES public.profiles(id) ON DELETE SET NULL,
+  customer_name text NOT NULL,
+  service_name  text,
+  rating        integer NOT NULL CHECK (rating BETWEEN 1 AND 5),
+  message       text NOT NULL,
+  is_published  boolean DEFAULT true,
+  created_at    timestamptz NOT NULL DEFAULT now()
+);
+
+ALTER TABLE public.feedbacks DISABLE ROW LEVEL SECURITY;
