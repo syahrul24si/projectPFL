@@ -4,18 +4,7 @@ import { Star, MessageSquare, Trash2, Eye, EyeOff, Filter } from "lucide-react";
 import { supabase }  from "../../lib/supabase";
 import SearchFilter  from "../../components/SearchFilter";
 import IconButton    from "../../components/IconButton";
-
-const AVATAR_COLORS = [
-  "bg-blue-500", "bg-violet-500", "bg-emerald-500",
-  "bg-amber-500", "bg-rose-500",  "bg-cyan-500",
-];
-function avatarColor(name) {
-  return AVATAR_COLORS[(name?.charCodeAt(0) || 0) % AVATAR_COLORS.length];
-}
-function getInitials(name) {
-  if (!name) return "?";
-  return name.split(" ").map((n) => n[0]).slice(0, 2).join("").toUpperCase();
-}
+import Avatar        from "../../components/Avatar";
 
 function StarDisplay({ rating }) {
   return (
@@ -145,9 +134,7 @@ export default function Feedbacks() {
               <tr key={item.id} className="border-b border-slate-100 hover:bg-blue-50/30 transition group">
                 <td className="py-4 pl-6">
                   <div className="flex items-center gap-3">
-                    <div className={`w-9 h-9 ${avatarColor(item.customer_name)} rounded-full flex items-center justify-center flex-shrink-0`}>
-                      <span className="text-white text-xs font-black">{getInitials(item.customer_name)}</span>
-                    </div>
+                    <Avatar name={item.customer_name} size="md" />
                     <span className="font-semibold text-slate-800">{item.customer_name}</span>
                   </div>
                 </td>

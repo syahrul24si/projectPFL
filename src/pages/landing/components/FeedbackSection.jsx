@@ -1,18 +1,7 @@
 import { useEffect, useState } from "react";
 import { Star, Quote, MessageSquare } from "lucide-react";
 import { supabase } from "../../../lib/supabase";
-
-const AVATAR_COLORS = [
-  "bg-blue-500", "bg-violet-500", "bg-emerald-500",
-  "bg-amber-500", "bg-rose-500",  "bg-cyan-500",
-];
-function avatarColor(name) {
-  return AVATAR_COLORS[(name?.charCodeAt(0) || 0) % AVATAR_COLORS.length];
-}
-function getInitials(name) {
-  if (!name) return "?";
-  return name.split(" ").map((n) => n[0]).slice(0, 2).join("").toUpperCase();
-}
+import Avatar from "../../../components/Avatar";
 
 function StarRating({ count }) {
   return (
@@ -95,9 +84,7 @@ export default function FeedbackSection() {
                 </p>
                 <div className="flex items-center justify-between pt-4 border-t border-slate-100">
                   <div className="flex items-center gap-3">
-                    <div className={`w-9 h-9 ${avatarColor(t.name)} rounded-full flex items-center justify-center`}>
-                      <span className="text-white text-xs font-black">{getInitials(t.name)}</span>
-                    </div>
+                    <Avatar name={t.name} size="md" />
                     <div>
                       <p className="text-sm font-bold text-slate-900">{t.name}</p>
                       <p className="text-xs text-slate-400">Member BengkelKu</p>
@@ -126,9 +113,7 @@ export default function FeedbackSection() {
                 </p>
                 <div className="flex items-center justify-between pt-4 border-t border-slate-100">
                   <div className="flex items-center gap-3">
-                    <div className={`w-9 h-9 ${avatarColor(t.customer_name)} rounded-full flex items-center justify-center`}>
-                      <span className="text-white text-xs font-black">{getInitials(t.customer_name)}</span>
-                    </div>
+                    <Avatar name={t.customer_name} size="md" />
                     <div>
                       <p className="text-sm font-bold text-slate-900">{t.customer_name}</p>
                       <p className="text-xs text-slate-400">

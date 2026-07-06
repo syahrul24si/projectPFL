@@ -5,18 +5,7 @@ import { ArrowLeft, Phone, Wrench, Clock, Activity } from "lucide-react";
 import { supabase }        from "../../lib/supabase";
 import MechanicStatusBadge from "../../components/MechanicStatusBadge";
 import DashboardCard       from "../../components/DashboardCard";
-
-const AVATAR_COLORS = [
-  "bg-blue-500", "bg-violet-500", "bg-emerald-500",
-  "bg-amber-500", "bg-rose-500",  "bg-cyan-500",
-];
-function avatarColor(name) {
-  return AVATAR_COLORS[(name?.charCodeAt(0) || 0) % AVATAR_COLORS.length];
-}
-function getInitials(name) {
-  if (!name) return "?";
-  return name.split(" ").map((n) => n[0]).slice(0, 2).join("").toUpperCase();
-}
+import Avatar              from "../../components/Avatar";
 
 export default function MechanicDetail() {
   const { id } = useParams();
@@ -85,9 +74,7 @@ export default function MechanicDetail() {
       <DashboardCard>
         <div className="flex items-start gap-5">
           {/* Avatar besar */}
-          <div className={`w-20 h-20 rounded-2xl flex items-center justify-center flex-shrink-0 ${avatarColor(mechanic.name)}`}>
-            <span className="text-white text-2xl font-black">{getInitials(mechanic.name)}</span>
-          </div>
+          <Avatar name={mechanic.name} size="xl" shape="rounded" />
 
           <div className="flex-1">
             <div className="flex items-start justify-between">

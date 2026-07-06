@@ -4,6 +4,7 @@ import { Star, Send, MessageSquare } from "lucide-react";
 import { useAuth }   from "../../context/AuthContext";
 import { supabase }  from "../../lib/supabase";
 import DashboardCard from "../../components/DashboardCard";
+import Avatar        from "../../components/Avatar";
 
 const SERVICE_OPTIONS = [
   "Ganti Oli",
@@ -14,26 +15,6 @@ const SERVICE_OPTIONS = [
   "Servis Rem",
   "Lainnya",
 ];
-
-const statusStyle = {
-  completed:  "bg-green-100 text-green-700",
-  processing: "bg-yellow-100 text-yellow-700",
-  pending:    "bg-blue-100 text-blue-700",
-  cancelled:  "bg-red-100 text-red-600",
-};
-const statusLabel = { pending: "Menunggu", processing: "Diproses", completed: "Selesai", cancelled: "Dibatalkan" };
-
-const AVATAR_COLORS = [
-  "bg-blue-500", "bg-violet-500", "bg-emerald-500",
-  "bg-amber-500", "bg-rose-500",  "bg-cyan-500",
-];
-function avatarColor(name) {
-  return AVATAR_COLORS[(name?.charCodeAt(0) || 0) % AVATAR_COLORS.length];
-}
-function getInitials(name) {
-  if (!name) return "?";
-  return name.split(" ").map((n) => n[0]).slice(0, 2).join("").toUpperCase();
-}
 
 function StarRating({ count }) {
   return (
@@ -229,9 +210,7 @@ export default function MemberFeedback() {
           <div className="space-y-4">
             {myFeedbacks.map((f) => (
               <div key={f.id} className="flex gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-100">
-                <div className={`w-10 h-10 ${avatarColor(profile.full_name)} rounded-full flex items-center justify-center flex-shrink-0`}>
-                  <span className="text-white text-xs font-black">{getInitials(profile.full_name)}</span>
-                </div>
+                <Avatar name={profile.full_name} size="md" />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-1 gap-2 flex-wrap">
                     <div className="flex items-center gap-2">

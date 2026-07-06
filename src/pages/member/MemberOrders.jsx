@@ -1,17 +1,10 @@
 import { useEffect, useState } from "react";
 import { ClipboardList } from "lucide-react";
 
-import { useAuth }   from "../../context/AuthContext";
-import { supabase }  from "../../lib/supabase";
-import DashboardCard from "../../components/DashboardCard";
-
-const statusLabel = { pending: "Menunggu", processing: "Diproses", completed: "Selesai", cancelled: "Dibatalkan" };
-const statusStyle = {
-  completed:  "bg-green-100 text-green-700",
-  processing: "bg-yellow-100 text-yellow-700",
-  pending:    "bg-blue-100 text-blue-700",
-  cancelled:  "bg-red-100 text-red-600",
-};
+import { useAuth }    from "../../context/AuthContext";
+import { supabase }   from "../../lib/supabase";
+import DashboardCard  from "../../components/DashboardCard";
+import StatusBadge    from "../../components/StatusBadge";
 
 export default function MemberOrders() {
   const { profile } = useAuth();
@@ -74,7 +67,7 @@ export default function MemberOrders() {
                 <td className="font-semibold text-slate-800">Rp {Number(item.final_price).toLocaleString("id-ID")}</td>
                 <td className="text-slate-600">{item.points_earned} poin</td>
                 <td className="text-slate-500">{new Date(item.created_at).toLocaleDateString("id-ID")}</td>
-                <td><span className={`px-3 py-1 rounded-full text-xs font-semibold ${statusStyle[item.status]}`}>{statusLabel[item.status] || item.status}</span></td>
+                <td><StatusBadge status={item.status} /></td>
               </tr>
             )) : (
               <tr><td colSpan="8" className="text-center py-8 text-slate-400">Belum ada transaksi</td></tr>

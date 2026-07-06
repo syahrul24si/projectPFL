@@ -1,13 +1,14 @@
 import { Outlet, NavLink, useNavigate } from "react-router-dom";
-import { Wrench, LayoutDashboard, ClipboardList, ShoppingCart, LogOut, MessageSquare } from "lucide-react";
+import { Wrench, LayoutDashboard, ClipboardList, ShoppingCart, LogOut, MessageSquare, Hammer } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import { useAuth } from "../context/AuthContext";
 import MemberHeader from "./MemberHeader";
 
 const menus = [
   { name: "Dashboard",       path: "/member",           icon: LayoutDashboard },
-  { name: "Riwayat Pesanan", path: "/member/orders",    icon: ClipboardList },
+  { name: "Layanan Servis",  path: "/member/services",  icon: Hammer },
   { name: "Buat Pesanan",    path: "/member/checkout",  icon: ShoppingCart },
+  { name: "Riwayat Pesanan", path: "/member/orders",    icon: ClipboardList },
   { name: "Feedback",        path: "/member/feedback",  icon: MessageSquare },
 ];
 

@@ -44,8 +44,20 @@ export default function Login() {
       return;
     }
 
+    // Cek role langsung setelah login
+    const { data: profileData } = await supabase
+      .from("profiles")
+      .select("role")
+      .eq("id", data.session.user.id)
+      .maybeSingle();
+
     setLoading(false);
-    navigate("/dashboard");
+
+    if (profileData?.role === "admin") {
+      navigate("/dashboard");
+    } else {
+      navigate("/member");
+    }
   };
 
   return (

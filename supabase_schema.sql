@@ -72,7 +72,8 @@ BEGIN
     'member',
     'Bronze',
     0
-  );
+  )
+  ON CONFLICT (id) DO NOTHING;  -- Jangan overwrite profil yang sudah ada
   RETURN NEW;
 END;
 $$;
@@ -400,3 +401,26 @@ CREATE TABLE IF NOT EXISTS public.feedbacks (
 );
 
 ALTER TABLE public.feedbacks DISABLE ROW LEVEL SECURITY;
+
+
+-- ============================================================
+-- TABEL: service_orders
+-- Pemesanan layanan jasa oleh member
+-- ============================================================
+CREATE TABLE IF NOT EXISTS public.service_orders (
+  id              uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  member_id       uuid REFERENCES public.profiles(id) ON DELETE SET NULL,
+  customer_name   text NOT NULL,
+  service_name    text NOT NULL,
+  service_price   numeric NOT NULL DEFAULT 0,
+  vehicle_plate   text NOT NULL,
+  notes           text,
+  discount_applied numeric NOT NULL DEFAULT 0,
+  final_price     numeric NOT NULL,
+  points_earned   integer NOT NULL DEFAULT 0,
+  status          text NOT NULL DEFAULT 'pending'
+                    CHECK (status IN ('pending', 'processing', 'completed', 'cancelled')),
+  created_at      timestamptz NOT NULL DEFAULT now()
+);
+
+ALTER TABLE public.service_orders DISABLE ROW LEVEL SECURITY;

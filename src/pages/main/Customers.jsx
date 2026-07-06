@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { UserCircle, Trash2, X, Users, Star, Award, Filter } from "lucide-react";
+import { Trash2, X, Users, Star, Award, Filter, UserCircle } from "lucide-react";
 
 import { supabase }   from "../../lib/supabase";
 import SearchFilter   from "../../components/SearchFilter";
 import IconButton     from "../../components/IconButton";
+import Avatar         from "../../components/Avatar";
 
 const TIER_OPTIONS = ["Semua", "Bronze", "Silver", "Gold", "Platinum"];
 
@@ -13,13 +14,6 @@ const tierBadge = (tier) => ({
   Gold:     "bg-yellow-100 text-yellow-700",
   Platinum: "bg-blue-100 text-blue-700",
 })[tier] || "bg-slate-100 text-slate-600";
-
-const AVATAR_COLORS = ["bg-blue-500","bg-violet-500","bg-emerald-500","bg-amber-500","bg-rose-500","bg-cyan-500"];
-function avatarColor(name) { return AVATAR_COLORS[(name?.charCodeAt(0) || 0) % AVATAR_COLORS.length]; }
-function getInitials(name) {
-  if (!name) return "?";
-  return name.split(" ").map((n) => n[0]).slice(0, 2).join("").toUpperCase();
-}
 
 export default function Customers() {
   const searchRef = useRef(null);
@@ -36,8 +30,8 @@ export default function Customers() {
     setLoading(true);
     let query = supabase.from("profiles").select("id, full_name, tier, points, created_at")
       .eq("role", "member").order("created_at", { ascending: false });
-    if (tierFilter !== "Semua")   query = query.eq("tier", tierFilter);
-    if (searchKeyword.trim())     query = query.ilike("full_name", `%${searchKeyword}%`);
+    if (tierFilter !== "Semua") query = query.eq("tier", tierFilter);
+    if (searchKeyword.trim())   query = query.ilike("full_name", `%${searchKeyword}%`);
     const { data, error } = await query.limit(50);
     if (!error && data) setCustomers(data);
     setLoading(false);
@@ -64,8 +58,8 @@ export default function Customers() {
     fetchCustomers();
   }
 
-  const totalGold     = customers.filter((c) => c.tier === "Gold" || c.tier === "Platinum").length;
-  const totalPoints   = customers.reduce((sum, c) => sum + (c.points || 0), 0);
+  const totalGold   = customers.filter((c) => c.tier === "Gold" || c.tier === "Platinum").length;
+  const totalPoints = customers.reduce((sum, c) => sum + (c.points || 0), 0);
 
   return (
     <div className="space-y-6">
@@ -73,9 +67,9 @@ export default function Customers() {
       {/* STAT CARDS */}
       <div className="grid grid-cols-3 gap-5">
         {[
-          { label: "Total Pelanggan", value: customers.length, color: "bg-blue-100 text-blue-600",   border: "border-blue-100",   icon: Users },
-          { label: "Gold & Platinum", value: totalGold,        color: "bg-yellow-100 text-yellow-600", border: "border-yellow-100", icon: Award },
-          { label: "Total Poin",      value: totalPoints.toLocaleString("id-ID"), color: "bg-violet-100 text-violet-600", border: "border-violet-100", icon: Star },
+          { label: "Total Pelanggan", value: customers.length,                          color: "bg-blue-100 text-blue-600",    border: "border-blue-100",   icon: Users },
+          { label: "Gold & Platinum", value: totalGold,                                 color: "bg-yellow-100 text-yellow-600", border: "border-yellow-100", icon: Award },
+          { label: "Total Poin",      value: totalPoints.toLocaleString("id-ID"),        color: "bg-violet-100 text-violet-600", border: "border-violet-100", icon: Star },
         ].map(({ label, value, color, border, icon: Icon }) => (
           <div key={label} className={`bg-white rounded-2xl p-5 shadow-sm border ${border} flex items-center gap-4`}>
             <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${color}`}>
@@ -89,21 +83,19 @@ export default function Customers() {
         ))}
       </div>
 
-      {/* TOOLBAR: filter tier */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          {TIER_OPTIONS.map((t) => (
-            <button key={t} onClick={() => setTierFilter(t)}
-              className={`px-4 py-2 rounded-xl text-sm font-semibold transition ${
-                tierFilter === t
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "bg-white border border-slate-200 text-slate-600 hover:bg-blue-50"
-              }`}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
+      {/* FILTER TIER */}
+      <div className="flex items-center gap-2 flex-wrap">
+        {TIER_OPTIONS.map((t) => (
+          <button key={t} onClick={() => setTierFilter(t)}
+            className={`px-4 py-2 rounded-xl text-sm font-semibold transition ${
+              tierFilter === t
+                ? "bg-blue-600 text-white shadow-sm"
+                : "bg-white border border-slate-200 text-slate-600 hover:bg-blue-50"
+            }`}
+          >
+            {t}
+          </button>
+        ))}
       </div>
 
       {/* TABEL */}
@@ -121,8 +113,7 @@ export default function Customers() {
         <table className="w-full text-sm">
           <thead>
             <tr className="text-left text-slate-400 border-b border-slate-100 bg-slate-50/60">
-              <th className="py-3.5 pl-6 w-10"><input type="checkbox" /></th>
-              <th className="py-3.5 font-semibold">Pelanggan</th>
+              <th className="py-3.5 font-semibold pl-6">Pelanggan</th>
               <th className="py-3.5 font-semibold">Tier</th>
               <th className="py-3.5 font-semibold">Poin</th>
               <th className="py-3.5 font-semibold">Bergabung</th>
@@ -141,34 +132,31 @@ export default function Customers() {
               </tr>
             ) : customers.length > 0 ? customers.map((item) => (
               <tr key={item.id} className="border-b border-slate-100 hover:bg-blue-50/30 transition group">
-                <td className="py-4 pl-6"><input type="checkbox" /></td>
-                <td>
+                <td className="py-4 pl-6">
                   <div className="flex items-center gap-3">
-                    <div className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 ${avatarColor(item.full_name)}`}>
-                      <span className="text-white text-xs font-bold">{getInitials(item.full_name)}</span>
-                    </div>
+                    <Avatar name={item.full_name} size="md" />
                     <div>
                       <p className="font-semibold text-slate-800">{item.full_name || "—"}</p>
                       <p className="text-xs text-slate-400">Member</p>
                     </div>
                   </div>
                 </td>
-                <td>
+                <td className="py-4">
                   <span className={`px-3 py-1 rounded-full text-xs font-semibold ${tierBadge(item.tier)}`}>
                     {item.tier}
                   </span>
                 </td>
-                <td>
+                <td className="py-4">
                   <div className="flex items-center gap-1.5">
                     <Star size={13} className="text-yellow-500" />
                     <span className="font-semibold text-slate-700">{item.points}</span>
                     <span className="text-xs text-slate-400">poin</span>
                   </div>
                 </td>
-                <td className="text-slate-500 text-xs">
+                <td className="py-4 text-slate-500 text-xs">
                   {new Date(item.created_at).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" })}
                 </td>
-                <td className="pr-6 text-right">
+                <td className="py-4 pr-6 text-right">
                   <div className="flex justify-end gap-1 opacity-0 group-hover:opacity-100 transition">
                     <button onClick={() => { setEditTarget(item); setEditName(item.full_name || ""); }}
                       className="px-3 py-1.5 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition">

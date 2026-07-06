@@ -122,8 +122,7 @@ export default function Orders() {
         <table className="w-full text-sm">
           <thead>
             <tr className="text-left text-slate-400 border-b border-slate-100 bg-slate-50/60">
-              <th className="py-3.5 pl-6 font-semibold w-10"><input type="checkbox" /></th>
-              <th className="py-3.5 font-semibold">ID Order</th>
+              <th className="py-3.5 font-semibold pl-6">ID Order</th>
               <th className="py-3.5 font-semibold">Pelanggan</th>
               <th className="py-3.5 font-semibold">Total</th>
               <th className="py-3.5 font-semibold">Diskon</th>
@@ -146,8 +145,7 @@ export default function Orders() {
               </tr>
             ) : orders.length > 0 ? orders.map((item, index) => (
               <tr key={item.id} className="border-b border-slate-100 hover:bg-blue-50/30 transition group">
-                <td className="py-4 pl-6"><input type="checkbox" /></td>
-                <td className="font-mono text-xs font-semibold text-slate-400">
+                <td className="py-4 pl-6 font-mono text-xs font-semibold text-slate-400">
                   ORD-{String(index + 1).padStart(3, "0")}
                 </td>
                 <td>

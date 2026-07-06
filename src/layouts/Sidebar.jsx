@@ -6,16 +6,18 @@ import {
   Wrench,
   LogOut,
   MessageSquare,
+  ClipboardList,
 } from "lucide-react";
 import { supabase } from "../lib/supabase";
 
 const menus = [
-  { name: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
-  { name: "Mekanik",   path: "/mechanics",  icon: Users },
-  { name: "Sparepart", path: "/spareparts", icon: Package },
-  { name: "Pelanggan", path: "/customers",  icon: Users },
-  { name: "Transaksi", path: "/orders",     icon: Package },
-  { name: "Feedback",  path: "/feedbacks",  icon: MessageSquare },
+  { name: "Dashboard",          path: "/dashboard",        icon: LayoutDashboard },
+  { name: "Mekanik",            path: "/mechanics",        icon: Users },
+  { name: "Sparepart",          path: "/spareparts",       icon: Package },
+  { name: "Pelanggan",          path: "/customers",        icon: Users },
+  { name: "Pesanan Sparepart",  path: "/orders",           icon: Package },
+  { name: "Pesanan Layanan",    path: "/service-orders",   icon: Wrench },
+  { name: "Feedback",           path: "/feedbacks",        icon: MessageSquare },
 ];
 
 export default function Sidebar() {

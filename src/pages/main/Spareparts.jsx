@@ -125,8 +125,7 @@ export default function Spareparts() {
         <table className="w-full text-sm">
           <thead>
             <tr className="text-left text-slate-400 border-b border-slate-100 bg-slate-50/60">
-              <th className="py-3.5 pl-6 font-semibold w-10"><input type="checkbox" /></th>
-              <th className="py-3.5 font-semibold">ID</th>
+              <th className="py-3.5 font-semibold pl-6">ID</th>
               <th className="py-3.5 font-semibold">Nama Sparepart</th>
               <th className="py-3.5 font-semibold">Stok</th>
               <th className="py-3.5 font-semibold">Harga Satuan</th>
@@ -146,11 +145,10 @@ export default function Spareparts() {
               </tr>
             ) : spareparts.length > 0 ? spareparts.map((item, index) => (
               <tr key={item.id} className="border-b border-slate-100 hover:bg-blue-50/30 transition group">
-                <td className="py-4 pl-6"><input type="checkbox" /></td>
-                <td className="font-mono text-xs font-semibold text-slate-400">
+                <td className="py-4 pl-6 font-mono text-xs font-semibold text-slate-400">
                   SP-{String(index + 1).padStart(3, "0")}
                 </td>
-                <td>
+                <td className="py-4">
                   <div className="flex items-center gap-3">
                     <div className="w-9 h-9 rounded-xl bg-blue-100 flex items-center justify-center">
                       <Package size={18} className="text-blue-600" />
@@ -158,7 +156,7 @@ export default function Spareparts() {
                     <span className="font-semibold text-slate-800">{item.name}</span>
                   </div>
                 </td>
-                <td>
+                <td className="py-4">
                   <div className="flex items-center gap-2">
                     <span className={`text-sm font-bold ${item.stock === 0 ? "text-red-500" : item.stock <= 20 ? "text-amber-600" : "text-slate-800"}`}>
                       {item.stock}
@@ -166,15 +164,15 @@ export default function Spareparts() {
                     <span className="text-xs text-slate-400">pcs</span>
                   </div>
                 </td>
-                <td className="font-semibold text-slate-800">
+                <td className="py-4 font-semibold text-slate-800">
                   Rp {Number(item.price).toLocaleString("id-ID")}
                 </td>
-                <td>
+                <td className="py-4">
                   <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${statusStyle(item.stock)}`}>
                     {statusIcon(item.stock)} {statusLabel(item.stock)}
                   </span>
                 </td>
-                <td className="pr-6 text-right">
+                <td className="py-4 pr-6 text-right">
                   <div className="flex justify-end gap-1 opacity-0 group-hover:opacity-100 transition">
                     <button onClick={() => openEdit(item)}
                       className="px-3 py-1.5 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition">

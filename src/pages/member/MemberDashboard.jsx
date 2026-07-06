@@ -5,6 +5,7 @@ import { ShoppingCart, Star, Award } from "lucide-react";
 import { useAuth }    from "../../context/AuthContext";
 import { supabase }   from "../../lib/supabase";
 import DashboardCard  from "../../components/DashboardCard";
+import StatusBadge    from "../../components/StatusBadge";
 
 const TIER_THRESHOLD = { Bronze: 500, Silver: 1500, Gold: 3000, Platinum: Infinity };
 const TIER_COLORS = {
@@ -14,14 +15,6 @@ const TIER_COLORS = {
   Platinum: "bg-blue-100 text-blue-700 border-blue-200",
 };
 const TIER_DISCOUNT = { Bronze: 5, Silver: 10, Gold: 15, Platinum: 20 };
-
-const statusLabel = { pending: "Menunggu", processing: "Diproses", completed: "Selesai", cancelled: "Dibatalkan" };
-const statusStyle = {
-  completed:  "bg-green-100 text-green-700",
-  processing: "bg-yellow-100 text-yellow-700",
-  pending:    "bg-blue-100 text-blue-700",
-  cancelled:  "bg-red-100 text-red-600",
-};
 
 export default function MemberDashboard() {
   const { profile } = useAuth();
@@ -147,9 +140,7 @@ export default function MemberDashboard() {
                   <td className="font-semibold text-slate-800">Rp {Number(t.final_price).toLocaleString("id-ID")}</td>
                   <td className="text-slate-600">{t.points_earned} poin</td>
                   <td>
-                    <span className={`px-3 py-1 rounded-full text-xs font-semibold ${statusStyle[t.status]}`}>
-                      {statusLabel[t.status] || t.status}
-                    </span>
+                    <StatusBadge status={t.status} />
                   </td>
                 </tr>
               ))}
